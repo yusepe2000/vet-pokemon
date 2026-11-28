@@ -76,9 +76,53 @@ function Header({
           Veterinaria Huellitas
         </BootstrapNavbar.Brand>
 
-        <BootstrapNavbar.Toggle
-          aria-controls="menu-principal"
-        />
+          <div className="acciones-header">
+
+            <div className="carrito-header carrito-movil">
+              <button
+                type="button"
+                className="carrito-header-boton"
+                onClick={() => setAbierto(!abierto)}
+                aria-label="Ver carrito"
+                aria-expanded={abierto}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 7h18l-1 14H4L3 7Z" />
+                  <path d="M8 10V5a4 4 0 0 1 8 0v5" />
+                </svg>
+
+                <span className="carrito-contador">
+                  {carrito.length}
+                </span>
+              </button>
+
+              {abierto && (
+                <div className="carrito-header-panel">
+                  <CarritoPanel
+                    carrito={carrito}
+                    total={total}
+                    onQuitar={onQuitar}
+                    onCerrar={() => setAbierto(false)}
+                  />
+                </div>
+              )}
+            </div>
+
+            <BootstrapNavbar.Toggle
+              aria-controls="menu-principal"
+            />
+
+          </div>
 
         <BootstrapNavbar.Collapse id="menu-principal">
 
@@ -129,7 +173,7 @@ function Header({
               </>
             )}
 
-            <div className="carrito-header">
+            <div className="carrito-header carrito-escritorio">
               <button
                   type="button"
                   className="carrito-header-boton"
