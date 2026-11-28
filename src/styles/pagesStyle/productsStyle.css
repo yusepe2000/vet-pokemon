@@ -3,14 +3,12 @@
     flex-direction: column;
     align-items: center;
     gap: 30px;
-    width: 100%;
+    width: 95%;
     max-width: var(--ancho-contenido);
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px 20px;
 }
 
-
-/* caja de cada categoria cambiar nombre para la otra*/
 .palabra {
     display: flex;
     flex-direction: column;
@@ -35,67 +33,17 @@
     width: 100%;
 }
 
-/* botn carrito  */
-.carrito-barra {
-    position: sticky;
-    top: 10px;
-    z-index: 100;
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    height: 0;
-    padding-right: 10px;
-}
-
-.carrito-caja {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-    margin-top: 10px;
-}
-
-.carrito {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    background-color: var(--color-acento);
-    color: #ffffff;
-    font: inherit;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-
-.carrito:hover {
-    background-color: var(--color-primario-oscuro);
-}
-
 @media (max-width: 600px) {
     #Productos {
+        width: 100%;
         padding: 10px;
     }
-    
-}
-@media (max-width: 899px) {
-        .carrito-barra {
-        position: sticky;
-        top: 0;
-        height: auto;
-        justify-content: center;
-        padding: 8px 10px;
-        background-color: #ffffff;
-        z-index: 100;
+
+    .palabra {
+        padding: 10px;
     }
 
-    .carrito-caja {
-        align-items: center;
-        width: 100%;
-        max-width: 400px;
-        margin-top: 0;
-    }
-
-    .carrito-caja .carrito-panel {
-        max-height: 60vh;
-        overflow-y: auto;
+    .productos-k {
+        gap: 10px;
     }
 }

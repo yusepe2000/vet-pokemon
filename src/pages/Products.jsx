@@ -1,62 +1,32 @@
 import { useState } from 'react';
-import products from '../data/Products';
 import { obtenerProductos } from '../data/inventario';
 import ProductCard from '../components/molecules/ProductCard';
-import CarritoPanel from '../components/organisms/Carritopanel';
 import ProductStock from '../components/organisms/ProductStock';
-import Button from '../components/atoms/Button';
 import '../styles/pagesStyle/productsStyle.css';
 
-const categorias = ['Pokeballs', 'Caramelos', 'Piedras Evolutivas'];
+const categorias = [
+  'Pokeballs',
+  'Caramelos',
+  'Piedras Evolutivas'
+];
 
-function Products() {
+function Products({ agregar, eliminar }) {
   const products = obtenerProductos();
-  const [carrito, setCarrito] = useState([]);
-  const [abierto, setAbierto] = useState(false);
+
   const [seleccionado, setSeleccionado] = useState(null);
-
-  let total = 0;
-  for (let i = 0; i < carrito.length; i++) {
-    total = total + carrito[i].price;
-  }
-
-  const agregar = (producto) => {
-    setCarrito([...carrito, producto]);
-  };
-
-  const quitar = (indice) => {
-    setCarrito(carrito.filter((producto, i) => i !== indice));
-  };
-
-  const eliminar = (id) => {
-    const indice = carrito.findIndex((producto) => producto.id === id);
-    if (indice !== -1) {
-      quitar(indice);
-    }
-  };
 
   return (
     <>
-      <div className="carrito-barra">
-        <div className="carrito-caja">
-          <Button className="carrito" onClick={() => setAbierto(!abierto)}>
-            Carrito: {carrito.length} productos
-          </Button>
-
-          {abierto && (
-            <CarritoPanel carrito={carrito} total={total} onQuitar={quitar} />
-          )}
-        </div>
-      </div>
-
       <section id="Productos">
-        {categorias.map((categoria) => (
+        {categorias.map(categoria => (
           <div key={categoria} className="palabra">
+
             <h2>{categoria}</h2>
+
             <div className="productos-k">
               {products
-                .filter((p) => p.category === categoria)
-                .map((p) => (
+                .filter(p => p.category === categoria)
+                .map(p => (
                   <ProductCard
                     key={p.id}
                     product={p}
@@ -66,6 +36,7 @@ function Products() {
                   />
                 ))}
             </div>
+
           </div>
         ))}
       </section>
@@ -78,4 +49,5 @@ function Products() {
     </>
   );
 }
+
 export default Products;
