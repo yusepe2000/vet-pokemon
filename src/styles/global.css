@@ -183,3 +183,35 @@ img {
     }
 }
  
+
+.carrito-header-boton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 12px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: white;
+    cursor: pointer;
+}
+
+.carrito-header-boton:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.carrito-contador {
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    min-width: auto;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+}
+
+.carrito-header-panel {
+    top: calc(100% + 8px);
+}

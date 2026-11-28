@@ -1,21 +1,43 @@
 .carrito-panel {
-    width: 320px;
-    max-width: calc(100vw - 20px);
-    max-height: 70vh;
+    width: 420px;
+    max-width: calc(100vw - 30px);
+    max-height: 75vh;
     overflow-y: auto;
-    padding: 14px;
-    border: 2px solid #B84A42;
+    padding: 20px;
+    border: 1px solid #ddd;
     border-radius: 10px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    background-color: white;
+    color: var(--color-texto);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
 }
- 
+
 .carrito-panel h2 {
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
- 
+
 .carrito-total {
-    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #ddd;
+    font-size: 1.2rem;
+}
+
+.boton-ver-carrito {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: var(--color-acento);
+    color: white;
+    text-decoration: none;
+    text-align: center;
     font-weight: bold;
+}
+
+.boton-ver-carrito:hover {
+    background-color: var(--color-primario-oscuro);
+    color: white;
 }

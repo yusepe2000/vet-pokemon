@@ -1,0 +1,215 @@
+.pagina-checkout {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 75vh;
+}
+
+.pagina-checkout h1 {
+    margin-bottom: 30px;
+}
+
+.checkout-distribucion {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.checkout-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.checkout-seccion {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.checkout-seccion h2 {
+    margin-bottom: 25px;
+    color: var(--color-acento);
+}
+
+.checkout-seccion label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.checkout-seccion input:not([type="radio"]),
+.checkout-seccion select,
+.checkout-seccion textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font: inherit;
+}
+
+.checkout-seccion input:focus,
+.checkout-seccion select:focus,
+.checkout-seccion textarea:focus {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 1px;
+}
+
+.checkout-doble {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.checkout-opciones {
+    display: flex;
+    margin-bottom: 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.checkout-opciones button {
+    flex: 1;
+    padding: 16px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.checkout-opciones .opcion-activa {
+    background: var(--color-acento);
+    color: white;
+}
+
+.checkout-radio {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.checkout-radio input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--color-acento);
+}
+
+.checkout-aviso {
+    padding: 15px;
+    background: #f4f8fb;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.checkout-aviso a {
+    color: var(--color-acento);
+    font-weight: bold;
+}
+
+.checkout-tarjeta {
+    padding: 20px;
+    background: #f4f8fb;
+    border-radius: 8px;
+}
+
+.retiro-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.retiro-contenido h3 {
+    text-align: center;
+}
+
+.checkout-resumen {
+    position: sticky;
+    top: 110px;
+}
+
+.checkout-volver {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: var(--color-acento);
+}
+
+.compra-modal-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+}
+
+.compra-modal {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.compra-modal h2 {
+    margin-bottom: 20px;
+}
+
+.compra-modal p {
+    margin-bottom: 12px;
+}
+
+.compra-modal-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--color-acento);
+    border-radius: 50%;
+    color: var(--color-acento);
+    font-size: 36px;
+}
+
+@media (max-width: 900px) {
+    .checkout-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-resumen {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .pagina-checkout {
+        padding: 20px 5px;
+    }
+
+    .checkout-seccion {
+        padding: 18px;
+    }
+
+    .checkout-doble {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

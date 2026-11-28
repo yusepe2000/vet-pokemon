@@ -10,6 +10,8 @@ import Login from './pages/Login';
 import Registro from './pages/Registro';
 import Admin from './pages/Admin';
 import AdminLock from './components/templates/AdminLock';
+import Carrito from './pages/Carrito';
+import Checkout from './pages/Checkout';
 
 function App() {
   const [carrito, setCarrito] = useState([]);
@@ -73,6 +75,27 @@ function App() {
             </AdminLock>
           }
         />
+        <Route
+            path="/carrito"
+            element={
+              <Carrito
+                carrito={carrito}
+                agregar={agregar}
+                quitar={quitar}
+                total={total}
+              />
+            }
+          />
+
+          <Route
+            path="/checkout"
+            element={
+              <Checkout
+                carrito={carrito}
+                total={total}
+              />
+            }
+          />
       </Routes>
 
       <Footer />

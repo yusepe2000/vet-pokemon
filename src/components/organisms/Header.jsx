@@ -131,15 +131,30 @@ function Header({
 
             <div className="carrito-header">
               <button
-                type="button"
-                className="carrito-header-boton"
-                onClick={() => setAbierto(!abierto)}
-                aria-expanded={abierto}
-              >
-                🛒 Carrito
-                <span className="carrito-contador">
-                  {carrito.length}
-                </span>
+                  type="button"
+                  className="carrito-header-boton"
+                  onClick={() => setAbierto(!abierto)}
+                  aria-label="Ver carrito"
+                  aria-expanded={abierto}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 7h18l-1 14H4L3 7Z" />
+                    <path d="M8 10V5a4 4 0 0 1 8 0v5" />
+                  </svg>
+
+                  <span className="carrito-contador">
+                    {carrito.length}
+                  </span>
               </button>
 
               {abierto && (
@@ -148,6 +163,7 @@ function Header({
                     carrito={carrito}
                     total={total}
                     onQuitar={onQuitar}
+                    onCerrar={() => setAbierto(false)}
                   />
                 </div>
               )}
