@@ -415,7 +415,7 @@ function Checkout({ carrito, total }) {
                         type="text"
                         inputMode="numeric"
                         placeholder="0000 0000 0000 0000"
-                        pattern="0000 ?0000 ?0000 ?0000"
+                        pattern="[0-9]{4} ?[0-9]{4} ?[0-9]{4} ?[0-9]{4}"
                         maxLength="19"
                         autoComplete="off"
                         required
@@ -491,7 +491,7 @@ function Checkout({ carrito, total }) {
                 type="password"
                 inputMode="numeric"
                 placeholder="CVV"
-                pattern="000"
+                pattern="[0-9]{3,4}"
                 maxLength="3"
                 autoComplete="off"
                 required
