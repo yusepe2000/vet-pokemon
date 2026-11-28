@@ -213,3 +213,34 @@
         gap: 0;
     }
 }
+
+.tarjeta-vencimiento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tarjeta-vencimiento select {
+    flex: 1;
+    min-width: 0;
+}
+
+.tarjeta-vencimiento span {
+    font-size: 22px;
+    color: #777;
+}
+
+.aviso-pago {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.informacion-envio {
+    display: block;
+    color: #666;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.5;
+}

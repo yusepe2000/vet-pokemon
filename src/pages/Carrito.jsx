@@ -97,10 +97,10 @@ function Carrito({ carrito, agregar, quitar, total }) {
             <span>${total.toLocaleString('es-CL')}</span>
           </div>
 
-          <div className="resumen-fila">
-            <span>Envío</span>
-            <span>Por calcular</span>
-          </div>
+          <small className="informacion-envio">
+            Los gastos de envío se calculan
+            al seleccionar el método de entrega.
+            </small>
 
           <hr />
 

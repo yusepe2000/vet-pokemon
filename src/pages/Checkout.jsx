@@ -7,21 +7,21 @@ import '../styles/pagesStyle/Checkout.css';
 const puntosRetiro = [
   {
     id: 1,
-    nombre: 'Sucursal Santiago (demo)',
+    nombre: 'Sucursal Santiago',
     comuna: 'Santiago',
     lat: -33.4372,
     lng: -70.6506
   },
   {
     id: 2,
-    nombre: 'Sucursal Maipú (demo)',
+    nombre: 'Sucursal Maipú',
     comuna: 'Maipú',
     lat: -33.5100,
     lng: -70.7570
   },
   {
     id: 3,
-    nombre: 'Sucursal Talagante (demo)',
+    nombre: 'Sucursal Talagante',
     comuna: 'Talagante',
     lat: -33.6631,
     lng: -70.9273
@@ -53,6 +53,8 @@ function Checkout({ carrito, total }) {
   const [ubicacion, setUbicacion] = useState('');
 
   const [puntos, setPuntos] = useState(puntosRetiro);
+  const costoEnvio = entrega === 'envio' ? 3990 : 0;
+  const totalCompra = total + costoEnvio;
 
   const buscarCercano = () => {
     if (!navigator.geolocation) {
@@ -132,7 +134,7 @@ function Checkout({ carrito, total }) {
 
         <div className="checkout-formulario">
 
-          {/* IDENTIFICACIÓN */}
+     
 
           <section className="checkout-seccion">
 
@@ -199,7 +201,7 @@ function Checkout({ carrito, total }) {
 
           </section>
 
-          {/* MÉTODO DE ENTREGA */}
+        
 
           <section className="checkout-seccion">
 
@@ -307,7 +309,7 @@ function Checkout({ carrito, total }) {
 
                 <h3>Encuentra tu punto de retiro</h3>
 
-                <p>Retiro gratuito en tienda (simulado).</p>
+                <p>Retiro gratuito en tienda.</p>
 
                 <button
                   type="button"
@@ -371,17 +373,16 @@ function Checkout({ carrito, total }) {
 
           </section>
 
-          {/* MÉTODO DE PAGO */}
+  
 
           <section className="checkout-seccion">
 
             <h2>3. Método de pago</h2>
 
-            <div className="checkout-aviso">
-              Modo demostración. Utiliza únicamente
-              datos ficticios. No ingreses información
-              bancaria real.
-            </div>
+                <small className="aviso-pago">
+                Pago en preparación. No introduzcas datos
+                bancarios reales.
+                </small>
 
             {[
               { id: 'credito', nombre: 'Tarjeta de crédito' },
@@ -405,142 +406,172 @@ function Checkout({ carrito, total }) {
               </label>
             ))}
 
-            {pago !== 'transferencia' ? (
-              <div className="checkout-tarjeta">
+                {pago !== 'transferencia' ? (
+                <div className="checkout-tarjeta">
 
-                <label>
-                  Número de tarjeta ficticia *
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="0000 0000 0000 0000"
-                    pattern="0000 ?0000 ?0000 ?0000"
-                    autoComplete="off"
-                    title="Utiliza únicamente ceros para la demostración"
-                    required
-                  />
-                </label>
+                    <label>
+                    Número de tarjeta *
+                    <input
+                        type="text"
+                        inputMode="numeric"
+                        placeholder="0000 0000 0000 0000"
+                        pattern="0000 ?0000 ?0000 ?0000"
+                        maxLength="19"
+                        autoComplete="off"
+                        required
+                    />
+                    </label>
 
-                {pago === 'credito' && (
-                  <label>
+                    <label>
                     Cuotas disponibles
                     <select>
-                      <option>1 cuota</option>
-                      <option>3 cuotas</option>
-                      <option>6 cuotas</option>
-                      <option>12 cuotas</option>
+                        <option>
+                        1 cuota - ${total.toLocaleString('es-CL')}
+                        </option>
+
+                        {pago === 'credito' && (
+                        <>
+                            <option>3 cuotas</option>
+                            <option>6 cuotas</option>
+                            <option>12 cuotas</option>
+                        </>
+                        )}
                     </select>
-                  </label>
-                )}
+                    </label>
 
-                <label>
-                  Nombre ficticio del titular *
-                  <input
-                    type="text"
-                    placeholder="Usuario de prueba"
-                    autoComplete="off"
-                    required
-                  />
-                </label>
-
-                <div className="checkout-doble">
-
-                  <label>
-                    Fecha de vencimiento ficticia *
+                    <label>
+                    Nombre y apellido del titular *
                     <input
-                      type="text"
-                      placeholder="MM/AA"
-                      pattern="(0[1-9]|1[0-2])/[0-9]{2}"
-                      maxLength="5"
-                      autoComplete="off"
-                      required
+                        type="text"
+                        placeholder="Nombre y apellido"
+                        autoComplete="off"
+                        required
                     />
-                  </label>
+                    </label>
 
-                  <label>
-                    Código de seguridad ficticio *
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      placeholder="000"
-                      pattern="000"
-                      maxLength="3"
-                      autoComplete="off"
-                      required
-                    />
-                  </label>
+                    <div className="checkout-doble">
+
+                    <label>
+                        Fecha de vencimiento *
+
+                        <div className="tarjeta-vencimiento">
+
+                        <select required defaultValue="">
+                            <option value="" disabled>MM</option>
+
+                            {Array.from({ length: 12 }, (_, i) =>
+                            String(i + 1).padStart(2, '0')
+                            ).map(mes => (
+                            <option key={mes} value={mes}>
+                                {mes}
+                            </option>
+                            ))}
+                        </select>
+
+                        <span>/</span>
+
+                        <select required defaultValue="">
+                            <option value="" disabled>AA</option>
+
+                            {Array.from({ length: 12 }, (_, i) =>
+                            new Date().getFullYear() + i
+                            ).map(anio => (
+                            <option key={anio} value={anio}>
+                                {anio}
+                            </option>
+                            ))}
+                </select>
 
                 </div>
+            </label>
 
-              </div>
-            ) : (
-              <div className="checkout-aviso">
-                Las instrucciones de transferencia estarán
-                disponibles cuando se habilite el pago.
-              </div>
-            )}
+            <label>
+                Código de seguridad *
+                <input
+                type="password"
+                inputMode="numeric"
+                placeholder="CVV"
+                pattern="000"
+                maxLength="3"
+                autoComplete="off"
+                required
+                />
+            </label>
+
+            </div>
+
+        </div>
+        ) : (
+        <div className="checkout-aviso">
+            Has seleccionado transferencia bancaria.
+            Las instrucciones de pago se mostrarán
+            al continuar con tu compra.
+        </div>
+        )}
 
           </section>
 
         </div>
 
-        {/* RESUMEN DEL PEDIDO */}
 
-        <aside className="resumen-pedido checkout-resumen">
 
-          <h2>Resumen del pedido</h2>
+       <aside className="resumen-pedido checkout-resumen">
 
-          <div className="resumen-fila">
-            <span>Productos</span>
-            <span>{carrito.length}</span>
-          </div>
+            <h2>Resumen del pedido</h2>
 
-          <div className="resumen-fila">
-            <span>Subtotal</span>
-            <span>${total.toLocaleString('es-CL')}</span>
-          </div>
+            <div className="resumen-fila">
+                <span>Productos</span>
+                <span>{carrito.length}</span>
+            </div>
 
-          <div className="resumen-fila">
-            <span>Entrega</span>
-            <span>
-              {entrega === 'retiro'
-                ? 'Gratis'
-                : 'Por calcular'}
-            </span>
-          </div>
+            <div className="resumen-fila">
+                <span>Subtotal</span>
+                <span>${total.toLocaleString('es-CL')}</span>
+            </div>
 
-          <hr />
+            <div className="resumen-fila">
+                <span>Entrega</span>
 
-          <div className="resumen-fila resumen-total">
-            <strong>TOTAL PROVISIONAL</strong>
-            <strong>
-              ${total.toLocaleString('es-CL')}
-            </strong>
-          </div>
+                <span>
+                {costoEnvio === 0
+                    ? 'Gratis'
+                    : `$${costoEnvio.toLocaleString('es-CL')}`}
+                </span>
+            </div>
 
-          <label className="checkout-radio">
-            <input type="checkbox" required />
+            <hr />
 
-            Confirmo que esta compra es una simulación
-            y no generará ningún cobro.
-          </label>
+            <div className="resumen-fila resumen-total">
+                <strong>TOTAL</strong>
 
-          <button
-            type="submit"
-            className="boton-compra"
-            disabled={entrega === 'retiro' && !punto}
-          >
-            COMPRAR AHORA
-          </button>
+                <strong>
+                ${totalCompra.toLocaleString('es-CL')}
+                </strong>
+            </div>
 
-          <Link
-            to="/carrito"
-            className="checkout-volver"
-          >
-            Volver al carrito
-          </Link>
+            <label className="checkout-radio">
+                <input type="checkbox" required />
 
-        </aside>
+                Confirmo que los datos ingresados
+                son correctos.
+            </label>
+
+            <button
+                type="submit"
+                className="boton-compra"
+                disabled={entrega === 'retiro' && !punto}
+            >
+                COMPRAR AHORA
+            </button>
+
+            <Link
+                to="/carrito"
+                className="checkout-volver"
+            >
+                Volver al carrito
+            </Link>
+
+            </aside>
 
       </form>
 
