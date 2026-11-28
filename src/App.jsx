@@ -12,6 +12,7 @@ import Admin from './pages/Admin';
 import AdminLock from './components/templates/AdminLock';
 import Carrito from './pages/Carrito';
 import Checkout from './pages/Checkout';
+import Servicios from './pages/Servicios';
 
 function App() {
   const [carrito, setCarrito] = useState([]);
@@ -96,6 +97,7 @@ function App() {
               />
             }
           />
+          <Route path="/servicios" element={<Servicios />} />
       </Routes>
 
       <Footer />
