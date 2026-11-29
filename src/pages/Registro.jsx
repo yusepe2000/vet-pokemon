@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import '../styles/pagesStyle/Form.css';
@@ -6,137 +6,442 @@ import '../styles/pagesStyle/Form.css';
 import FormField from '../components/molecules/FormField';
 import Input from '../components/atoms/Input';
 import Button from '../components/atoms/Button';
-import { registrarUsuario, esMayorDeEdad, PATRON_CORREO } from '../data/auth';
 
-const MSG_CORREO = 'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl o @gmail.com.';
-const MSG_PASS = 'La contraseña debe tener entre 4 y 10 caracteres.';
+import {
+  esMayorDeEdad,
+  PATRON_CORREO
+} from '../data/auth';
+
+import {
+  registrarUsuarioAPI,
+  obtenerRolesAPI,
+  obtenerRegionesAPI,
+  obtenerComunasPorRegionAPI
+} from '../services/usuarioService';
+
+const MSG_CORREO =
+  'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl o @gmail.com.';
 
 export function Registro() {
+
   const navigate = useNavigate();
+
   const [errorGeneral, setErrorGeneral] = useState('');
-  const [errorPass2, setErrorPass2] = useState('');
   const [errorEdad, setErrorEdad] = useState('');
+  const [regiones, setRegiones] = useState([]);
+  const [comunas, setComunas] = useState([]);
+  const [rolCliente, setRolCliente] = useState(null);
+  const [enviando, setEnviando] = useState(false);
+  const [cargando, setCargando] = useState(true);
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    watch,
+    setValue,
+    formState: { errors }
   } = useForm({
-    defaultValues: { nombre: '', email: '', fechaNacimiento: '', password: '', password2: '' },
+    defaultValues: {
+      pnombre: '',
+      snombre: '',
+      papellido: '',
+      sapellido: '',
+      email: '',
+      fechaNacimiento: '',
+      region: '',
+      comuna: ''
+    }
   });
 
-  const onSubmit = (data) => {
+  const regionSeleccionada = watch('region');
+
+  // CARGAR REGIONES Y ROLES
+
+  useEffect(() => {
+
+    async function cargarDatos() {
+
+      try {
+
+        const [regionesAPI, rolesAPI] =
+          await Promise.all([
+            obtenerRegionesAPI(),
+            obtenerRolesAPI()
+          ]);
+
+        setRegiones(regionesAPI);
+
+        const cliente = rolesAPI.find(
+          rol => rol.nombrerol === 'CLIENTE'
+        );
+
+        if (!cliente) {
+          throw new Error('No existe el rol CLIENTE.');
+        }
+
+        setRolCliente(cliente.id);
+
+      } catch (error) {
+
+        console.error(error);
+
+        setErrorGeneral(
+          'No se pudieron cargar los datos del registro.'
+        );
+
+      } finally {
+
+        setCargando(false);
+
+      }
+    }
+
+    cargarDatos();
+
+  }, []);
+
+  // CARGAR COMUNAS SEGÚN REGIÓN
+
+  useEffect(() => {
+
+    let activo = true;
+
+    setValue('comuna', '');
+    setComunas([]);
+
+    if (!regionSeleccionada) return;
+
+    async function cargarComunas() {
+
+      try {
+
+        const datos =
+          await obtenerComunasPorRegionAPI(
+            regionSeleccionada
+          );
+
+        if (activo) {
+          setComunas(datos);
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        if (activo) {
+          setErrorGeneral(
+            'No se pudieron cargar las comunas.'
+          );
+        }
+      }
+    }
+
+    cargarComunas();
+
+    return () => {
+      activo = false;
+    };
+
+  }, [regionSeleccionada, setValue]);
+
+  // REGISTRAR USUARIO
+
+  const onSubmit = async (data) => {
+
     setErrorGeneral('');
-    setErrorPass2('');
     setErrorEdad('');
 
     if (!esMayorDeEdad(data.fechaNacimiento)) {
-      setErrorEdad('Debes ser mayor de 18 años para crear una cuenta.');
-      return;
-    }
-    if (data.password !== data.password2) {
-      setErrorPass2('Las contraseñas no coinciden.');
+
+      setErrorEdad(
+        'Debes tener al menos 18 años para crear una cuenta.'
+      );
+
       return;
     }
 
-    const resultado = registrarUsuario({
-      nombre: data.nombre,
-      email: data.email,
-      password: data.password,
-      fechaNacimiento: data.fechaNacimiento,
-    });
-    if (!resultado.ok) {
-      setErrorGeneral('Este correo ya está registrado.');
+    if (!rolCliente) {
+
+      setErrorGeneral(
+        'No se encontró el rol de cliente.'
+      );
+
       return;
     }
-    navigate('/login');
+
+    const nuevoUsuario = {
+
+      pnombre: data.pnombre.trim(),
+      snombre: data.snombre.trim(),
+      papellido: data.papellido.trim(),
+      sapellido: data.sapellido.trim(),
+
+      fechaNacimiento: data.fechaNacimiento,
+
+      correo: data.email.trim().toLowerCase(),
+
+      rol: {
+        id: rolCliente
+      },
+
+      comuna: {
+        id: Number(data.comuna)
+      }
+
+    };
+
+    try {
+
+      setEnviando(true);
+
+      await registrarUsuarioAPI(nuevoUsuario);
+
+      alert(
+        'Usuario registrado correctamente. El inicio de sesión mediante el backend aún no está habilitado.'
+      );
+
+      navigate('/');
+
+    } catch (error) {
+
+      console.error(error);
+
+      setErrorGeneral(
+        'No se pudo registrar el usuario. Revisa los datos ingresados.'
+      );
+
+    } finally {
+
+      setEnviando(false);
+
+    }
   };
 
   return (
-    <div id="titulo" className="py-5">
-      <div id="datos" className="p-4">
-        <h1 className="h3 text-white mb-3">Registrar usuario</h1>
 
-        <form id="formulario" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <div id="titulo" className="py-5">
+
+      <div id="datos" className="p-4">
+
+        <h1 className="h3 text-white mb-3">
+          Registrar usuario
+        </h1>
+
+        <form
+          id="formulario"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
+
           {errorGeneral && (
-            <div className="alert alert-danger py-2" role="alert">
+
+            <div className="alert alert-danger py-2">
               {errorGeneral}
             </div>
+
           )}
 
-          <FormField htmlFor="reg-nombre" label="Nombre" error={errors.nombre?.message}>
+          <FormField
+            htmlFor="reg-pnombre"
+            label="Primer nombre"
+            error={errors.pnombre?.message}
+          >
+
             <Input
-              id="reg-nombre"
-              className={errors.nombre ? 'is-invalid' : ''}
-              {...register('nombre', {
-                required: 'El nombre debe tener al menos 2 caracteres.',
-                minLength: { value: 2, message: 'El nombre debe tener al menos 2 caracteres.' },
+              id="reg-pnombre"
+              {...register('pnombre', {
+                required: 'Ingresa tu primer nombre.',
+                minLength: {
+                  value: 2,
+                  message: 'Mínimo 2 caracteres.'
+                }
               })}
             />
+
           </FormField>
 
-          <FormField htmlFor="reg-email" label="Email" error={errors.email?.message}>
+          <FormField
+            htmlFor="reg-snombre"
+            label="Segundo nombre"
+          >
+
+            <Input
+              id="reg-snombre"
+              {...register('snombre')}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-papellido"
+            label="Primer apellido"
+            error={errors.papellido?.message}
+          >
+
+            <Input
+              id="reg-papellido"
+              {...register('papellido', {
+                required: 'Ingresa tu primer apellido.'
+              })}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-sapellido"
+            label="Segundo apellido"
+            error={errors.sapellido?.message}
+          >
+
+            <Input
+              id="reg-sapellido"
+              {...register('sapellido', {
+                required: 'Ingresa tu segundo apellido.'
+              })}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-email"
+            label="Email"
+            error={errors.email?.message}
+          >
+
             <Input
               id="reg-email"
               type="email"
-              className={errors.email ? 'is-invalid' : ''}
               {...register('email', {
                 required: MSG_CORREO,
-                pattern: { value: PATRON_CORREO, message: MSG_CORREO },
+                pattern: {
+                  value: PATRON_CORREO,
+                  message: MSG_CORREO
+                }
               })}
             />
+
           </FormField>
 
           <FormField
             htmlFor="reg-fecha"
             label="Fecha de nacimiento"
-            error={errors.fechaNacimiento?.message || errorEdad}
-            hint="Debes ser mayor de 18 años."
+            error={
+              errors.fechaNacimiento?.message ||
+              errorEdad
+            }
+            hint="Debes tener al menos 18 años."
           >
+
             <Input
               id="reg-fecha"
               type="date"
-              className={errors.fechaNacimiento || errorEdad ? 'is-invalid' : ''}
-              {...register('fechaNacimiento', { required: 'Debes ingresar tu fecha de nacimiento.' })}
-            />
-          </FormField>
-
-          <FormField htmlFor="reg-pass" label="Contraseña" error={errors.password?.message}>
-            <Input
-              id="reg-pass"
-              type="password"
-              className={errors.password ? 'is-invalid' : ''}
-              {...register('password', {
-                required: MSG_PASS,
-                minLength: { value: 4, message: MSG_PASS },
-                maxLength: { value: 10, message: MSG_PASS },
+              {...register('fechaNacimiento', {
+                required: 'Ingresa tu fecha de nacimiento.'
               })}
             />
+
           </FormField>
 
           <FormField
-            htmlFor="reg-pass2"
-            label="Repetir contraseña"
-            error={errors.password2?.message || errorPass2}
+            htmlFor="reg-region"
+            label="Región"
+            error={errors.region?.message}
           >
-            <Input
-              id="reg-pass2"
-              type="password"
-              className={errors.password2 || errorPass2 ? 'is-invalid' : ''}
-              {...register('password2', { required: 'Las contraseñas no coinciden.' })}
-            />
+
+            <select
+              id="reg-region"
+              className="form-select"
+              disabled={cargando}
+              {...register('region', {
+                required: 'Selecciona una región.'
+              })}
+            >
+
+              <option value="">
+                Selecciona una región
+              </option>
+
+              {regiones.map(region => (
+
+                <option
+                  key={region.id}
+                  value={region.id}
+                >
+                  {region.nombreregion}
+                </option>
+
+              ))}
+
+            </select>
+
           </FormField>
 
-          <Button type="submit" className="btn btn-light w-100 mt-2">
-            Registrarme
+          <FormField
+            htmlFor="reg-comuna"
+            label="Comuna"
+            error={errors.comuna?.message}
+          >
+
+            <select
+              id="reg-comuna"
+              className="form-select"
+              disabled={!regionSeleccionada || !comunas.length}
+              {...register('comuna', {
+                required: 'Selecciona una comuna.'
+              })}
+            >
+
+              <option value="">
+                Selecciona una comuna
+              </option>
+
+              {comunas.map(comuna => (
+
+                <option
+                  key={comuna.id}
+                  value={comuna.id}
+                >
+                  {comuna.nombrecomuna}
+                </option>
+
+              ))}
+
+            </select>
+
+          </FormField>
+
+          <Button
+            type="submit"
+            className="btn btn-light w-100 mt-2"
+            disabled={
+              enviando ||
+              cargando ||
+              !rolCliente
+            }
+          >
+
+            {enviando
+              ? 'Registrando...'
+              : 'Registrarme'}
+
           </Button>
+
         </form>
 
         <p className="small text-white text-center mt-3 mb-0">
-          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
+
+          ¿Ya tienes cuenta?{' '}
+
+          <Link to="/login">
+            Inicia sesión
+          </Link>
+
         </p>
+
       </div>
+
     </div>
+
   );
 }
 
