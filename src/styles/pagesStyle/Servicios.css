@@ -225,3 +225,67 @@
         font-size: 42px;
     }
 }
+
+
+
+.servicio-icono {
+    position: relative;
+
+    width: 220px;
+    height: 220px;
+
+    background: transparent;
+    border-radius: 0;
+
+    margin: 0 auto 20px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.servicio-icono img {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 350px;
+    height: auto;
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: contain;
+    border-radius: 0;
+
+    transform: translate(-50%, -50%) rotate(-90deg);
+
+    mix-blend-mode: multiply;
+
+    transition: transform 0.3s ease;
+}
+
+
+.servicio-tarjeta:hover .servicio-icono img {
+    transform: translate(-50%, -50%)
+               rotate(-90deg)
+               scale(1.08);
+}
+
+
+
+@media (max-width: 600px) {
+
+    .servicio-icono {
+        width: 180px;
+        height: 180px;
+    }
+
+    .servicio-icono img {
+        width: 290px;
+    }
+
+}

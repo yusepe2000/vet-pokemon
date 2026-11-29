@@ -1,62 +1,72 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/pagesStyle/Servicios.css';
 
+
+import general from '../data/image/servicios/1.webp';
+import preventivo from '../data/image/servicios/2.webp';
+import combate from '../data/image/servicios/3.webp';
+import emergencias from '../data/image/servicios/4.webp';
+import dental from '../data/image/servicios/5.webp';
+import venenos from '../data/image/servicios/6.webp';
+import examenes from '../data/image/servicios/7.webp';
+import vacunacion from '../data/image/servicios/8.webp';
 const servicios = [
   {
     id: 1,
-    icono: '🦷',
-    nombre: 'Cuidado dental',
+    imagen: dental,
+    nombre: 'Cuidado Dental',
     descripcion:
-      'Limpieza dental, revisión y tratamiento de enfermedades bucales para mantener una buena salud dental.'
+      'Protegemos la salud dental de tu Pokémon mediante limpiezas, revisiones y tratamientos especializados.'
   },
   {
     id: 2,
-    icono: '💊',
-    nombre: 'Enfermedades y venenos',
+    imagen: venenos,
+    nombre: 'Enfermedades y Venenos',
     descripcion:
-      'Diagnóstico y tratamiento de enfermedades, intoxicaciones, envenenamiento y alteraciones de estado.'
+      'Diagnosticamos y tratamos enfermedades, intoxicaciones y alteraciones de estado.'
   },
   {
     id: 3,
-    icono: '🩹',
-    nombre: 'Heridas de combate',
+    imagen: combate,
+    nombre: 'Heridas de Combate',
     descripcion:
-      'Tratamiento de lesiones, heridas y daños provocados durante combates y entrenamientos Pokémon.'
+      'Tratamos lesiones provocadas durante combates, ayudando a tu Pokémon a recuperarse.'
   },
   {
     id: 4,
-    icono: '🩺',
-    nombre: 'Cuidado general',
+    imagen: general,
+    nombre: 'Cuidado General',
     descripcion:
-      'Evaluación integral de la salud, alimentación y bienestar de tu Pokémon.'
+      'Ofrecemos atención integral para mantener a tu Pokémon sano, feliz y lleno de energía.'
   },
   {
     id: 5,
-    icono: '💉',
+    imagen: vacunacion,
     nombre: 'Vacunación',
     descripcion:
-      'Prevención de enfermedades mediante controles y programas de vacunación.'
+      'Protegemos a tu Pokémon contra enfermedades mediante programas de vacunación.'
   },
   {
     id: 6,
-    icono: '🔬',
-    nombre: 'Exámenes clínicos',
+    imagen: examenes,
+    nombre: 'Exámenes Clínicos',
     descripcion:
-      'Exámenes especializados para detectar enfermedades y evaluar el estado de salud.'
+      'Realizamos exámenes especializados para detectar problemas de salud y evaluar su condición.'
   },
   {
     id: 7,
-    icono: '🚑',
-    nombre: 'Atención de emergencias',
+    imagen: emergencias,
+    nombre: 'Atención de Emergencias',
     descripcion:
-      'Atención veterinaria para Pokémon que presentan lesiones o problemas de salud urgentes.'
+      'Brindamos atención inmediata ante accidentes, lesiones graves y situaciones de emergencia.'
   },
   {
     id: 8,
-    icono: '📋',
-    nombre: 'Control preventivo',
+    imagen: preventivo,
+    nombre: 'Control Preventivo',
     descripcion:
-      'Controles periódicos para prevenir enfermedades y mantener a tu Pokémon saludable.'
+      'Realizamos controles periódicos para prevenir enfermedades y garantizar su bienestar.'
   }
 ];
 
@@ -65,30 +75,30 @@ function Servicios() {
     <main className="pagina-servicios">
 
       <section className="servicios-banner">
-
         <h1>
-          Nuestros <span>Servicios Veterinarios</span>
+          Nuestros <span>Servicios</span>
         </h1>
 
         <p>
-          Nuestro equipo está comprometido con la salud
-          y el bienestar de tus Pokémon, ofreciendo
-          atención especializada para cada una de sus
-          necesidades.
+          Cuidamos la salud y el bienestar de tu Pokémon
+          con dedicación y profesionalismo.
         </p>
-
       </section>
 
       <section className="servicios-tarjetas">
 
         {servicios.map(servicio => (
           <article
-            className="servicio-tarjeta"
             key={servicio.id}
+            className="servicio-tarjeta"
           >
 
             <div className="servicio-icono">
-              {servicio.icono}
+              <img
+                src={servicio.imagen}
+                alt={servicio.nombre}
+                loading="lazy"
+              />
             </div>
 
             <h2>{servicio.nombre}</h2>
@@ -101,14 +111,12 @@ function Servicios() {
       </section>
 
       <div className="servicios-volver">
-
         <Link
           to="/"
           className="boton-ver-servicios"
         >
           Volver al inicio
         </Link>
-
       </div>
 
     </main>

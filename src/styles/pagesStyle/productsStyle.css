@@ -25,12 +25,19 @@
     text-align: center;
 }
 
+.productos-k img {
+    width: 200px;
+    height: 200px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
 .productos-k {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
-    width: 100%;
+    gap: 20px;
 }
 
 @media (max-width: 600px) {
