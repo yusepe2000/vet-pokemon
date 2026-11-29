@@ -1,7 +1,8 @@
 import { apiGet, apiPost, apiPut } from './api';
 
-export function obtenerUsuariosAPI() {
-  return apiGet('/api/v1/usuarios');
+export async function obtenerUsuariosAPI() {
+  const datos = await apiGet('/api/v1/usuarios');
+  return datos?._embedded?.usuarioDTOList || [];
 }
 
 export function obtenerUsuarioAPI(id) {
@@ -16,18 +17,25 @@ export function actualizarUsuarioAPI(id, usuario) {
   return apiPut(`/api/v1/usuarios/${id}`, usuario);
 }
 
-export function obtenerRolesAPI() {
-  return apiGet('/api/v1/roles');
+export async function obtenerRolesAPI() {
+  const datos = await apiGet('/api/v1/roles');
+  return datos?._embedded?.rolDTOList || [];
 }
 
-export function obtenerRegionesAPI() {
-  return apiGet('/api/v1/regiones');
+export async function obtenerRegionesAPI() {
+  const datos = await apiGet('/api/v1/regiones');
+  return datos?._embedded?.regionDTOList || [];
 }
 
-export function obtenerComunasAPI() {
-  return apiGet('/api/v1/comunas');
+export async function obtenerComunasAPI() {
+  const datos = await apiGet('/api/v1/comunas');
+  return datos?._embedded?.comunaDTOList || [];
 }
 
-export function obtenerComunasPorRegionAPI(idRegion) {
-  return apiGet(`/api/v1/comunas/region/${idRegion}`);
+export async function obtenerComunasPorRegionAPI(idRegion) {
+  const datos = await apiGet(
+    `/api/v1/comunas/region/${idRegion}`
+  );
+
+  return datos?._embedded?.comunaDTOList || [];
 }
