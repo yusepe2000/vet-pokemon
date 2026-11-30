@@ -6,30 +6,41 @@ import '../styles/pagesStyle/Form.css';
 import FormField from '../components/molecules/FormField';
 import Input from '../components/atoms/Input';
 import Button from '../components/atoms/Button';
-import { autenticar, iniciarSesion, PATRON_CORREO } from '../data/auth';
+import { iniciarSesion, PATRON_CORREO } from '../data/auth';
+import { iniciarSesionAPI } from '../services/usuarioService';
 
-const MSG_CORREO = 'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl o @gmail.com.';
+const MSG_CORREO = 'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl, @huellitas.cl  o @gmail.com.';
 const MSG_PASS = 'La contraseña debe tener entre 4 y 10 caracteres.';
 
-export function Login() {
+function Login() {
   const navigate = useNavigate();
   const [errorLogin, setErrorLogin] = useState('');
+  const [cargando, setCargando] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ defaultValues: { email: '', password: '' } });
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     setErrorLogin('');
-    const usuario = autenticar(data.email, data.password);
-    if (!usuario) {
-      setErrorLogin('Email o contraseña incorrectos.');
-      return;
+    setCargando(true);
+
+    try {
+      // le preguntamos al backend si el correo y la contraseña son correctos
+      const usuario = await iniciarSesionAPI(data.email, data.password);
+      iniciarSesion(usuario);
+      // el administrador va directo a su panel
+      navigate(usuario.rol === 'admin' ? '/admin' : '/');
+    } catch (error) {
+      if (error.estado === 401) {
+        setErrorLogin('Email o contraseña incorrectos.');
+      } else {
+        setErrorLogin(error.message);
+      }
+    } finally {
+      setCargando(false);
     }
-    iniciarSesion(usuario);
-    // el administrador va directo a su panel
-    navigate(usuario.rol === 'admin' ? '/admin' : '/');
   };
 
   return (
@@ -69,8 +80,8 @@ export function Login() {
             />
           </FormField>
 
-          <Button type="submit" className="btn btn-light w-100">
-            Entrar
+          <Button type="submit" className="btn btn-light w-100" disabled={cargando}>
+            {cargando ? 'Entrando...' : 'Entrar'}
           </Button>
         </form>
         <p className="small text-white text-center mt-2 mb-0">

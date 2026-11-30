@@ -4,10 +4,7 @@ import {
   obtenerProductosAPI
 } from '../services/productoService';
 
-import {
-  recuperarImagenes,
-  CATEGORIAS
-} from '../data/inventario';
+import { recuperarImagenes } from '../data/inventario';
 
 import ProductCard from '../components/molecules/ProductCard';
 import ProductStock from '../components/organisms/ProductStock';
@@ -40,13 +37,7 @@ function Products({ agregar, eliminar }) {
         const productosCompletos =
           recuperarImagenes(productosAPI);
 
-        setProducts(
-  productosCompletos.filter(p =>
-    CATEGORIAS.some(categoria =>
-      normalizar(categoria) === normalizar(p.category)
-    )
-  )
-);
+        setProducts(productosCompletos);
 
       } catch (error) {
 
@@ -94,12 +85,15 @@ function Products({ agregar, eliminar }) {
 
   }
 
+  // Las categorías salen de los productos que manda el backend (sin repetir).
+  const categorias = [...new Set(products.map(p => p.category))];
+
   return (
     <>
 
       <section id="Productos">
 
-        {CATEGORIAS.map(categoria => (
+        {categorias.map(categoria => (
 
           <div
             key={categoria}

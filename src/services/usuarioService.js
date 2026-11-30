@@ -9,6 +9,18 @@ export function obtenerUsuarioAPI(id) {
   return apiGet(`/api/v1/usuarios/${id}`);
 }
 
+// Login: el backend responde { idUsuario, nombre, rol } y el rol viene como "ADMIN", "CLIENTE"...
+// Si el correo o la contraseña fallan, responde 401.
+export async function iniciarSesionAPI(correo, contrasena) {
+  const sesion = await apiPost('/api/v1/usuarios/login', { correo, contrasena });
+
+  return {
+    nombre: sesion.nombre,
+    email: correo,
+    rol: String(sesion.rol || 'cliente').toLowerCase()
+  };
+}
+
 export function registrarUsuarioAPI(usuario) {
   return apiPost('/api/v1/usuarios', usuario);
 }

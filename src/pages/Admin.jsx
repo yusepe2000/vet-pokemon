@@ -1,27 +1,65 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from '../components/atoms/Button';
 import Input from '../components/atoms/Input';
 import FormField from '../components/molecules/FormField';
-import { obtenerUsuarios } from '../data/auth';
-import { obtenerProductos, guardarProductos, restaurarProductos, imagenPorDefecto, CATEGORIAS } from '../data/inventario';
+import Text from '../components/atoms/Text';
+import { obtenerUsuariosAPI } from '../services/usuarioService';
+import {
+  obtenerProductosAPI,
+  obtenerCategoriasAPI,
+  crearProductoAPI,
+  actualizarProductoAPI,
+  eliminarProductoAPI,
+} from '../services/productoService';
+import { imagenPorDefecto } from '../data/inventario';
 
 function Admin() {
-  const [productos, setProductos] = useState(obtenerProductos());
-  const usuarios = obtenerUsuarios();
+  const [productos, setProductos] = useState([]);
+  const [usuarios, setUsuarios] = useState([]);
+  const [categorias, setCategorias] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [guardando, setGuardando] = useState(false);
 
   // datos del formulario
   const [idEdicion, setIdEdicion] = useState(null); // null = estamos creando uno nuevo
   const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState('');
-  const [categoria, setCategoria] = useState(CATEGORIAS[0]);
+  const [stock, setStock] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+  const [categoriaId, setCategoriaId] = useState(''); // el backend pide el ID de la categoría
   const [imagen, setImagen] = useState('');
   const [mensaje, setMensaje] = useState('');
+
+  // al abrir el panel traemos productos, usuarios y categorías del backend
+  useEffect(() => {
+    async function cargarDatos() {
+      try {
+        const [listaProductos, listaUsuarios, listaCategorias] = await Promise.all([
+          obtenerProductosAPI(),
+          obtenerUsuariosAPI(),
+          obtenerCategoriasAPI(),
+        ]);
+        setProductos(listaProductos);
+        setUsuarios(listaUsuarios);
+        setCategorias(listaCategorias);
+        if (listaCategorias.length > 0) setCategoriaId(String(listaCategorias[0].id));
+      } catch (error) {
+        setMensaje(error.message);
+      } finally {
+        setCargando(false);
+      }
+    }
+
+    cargarDatos();
+  }, []);
 
   const limpiarFormulario = () => {
     setIdEdicion(null);
     setNombre('');
     setPrecio('');
-    setCategoria(CATEGORIAS[0]);
+    setStock('');
+    setDescripcion('');
+    if (categorias.length > 0) setCategoriaId(String(categorias[0].id));
     setImagen('');
   };
 
@@ -30,19 +68,31 @@ function Admin() {
     setIdEdicion(producto.id);
     setNombre(producto.name);
     setPrecio(String(producto.price));
-    setCategoria(producto.category);
+    setStock(String(producto.stock ?? ''));
+    setDescripcion(producto.descripcion || '');
+    // el producto trae el nombre de su categoría; buscamos su id en la lista
+    const categoriaDelProducto = categorias.find((c) => c.name === producto.category);
+    if (categoriaDelProducto) setCategoriaId(String(categoriaDelProducto.id));
     setImagen(producto.image);
     setMensaje('');
   };
 
-  const eliminar = (id) => {
-    const nuevaLista = productos.filter((p) => p.id !== id);
-    guardarProductos(nuevaLista);
-    setProductos(nuevaLista);
-    setMensaje('Producto eliminado.');
+  // vuelve a pedir la lista al backend para mostrar los datos reales
+  const recargarProductos = async () => {
+    setProductos(await obtenerProductosAPI());
   };
 
-  const guardar = (e) => {
+  const eliminar = async (id) => {
+    try {
+      await eliminarProductoAPI(id);
+      await recargarProductos();
+      setMensaje('Producto eliminado.');
+    } catch (error) {
+      setMensaje(error.message);
+    }
+  };
+
+  const guardar = async (e) => {
     e.preventDefault();
 
     if (nombre.trim() === '') {
@@ -53,46 +103,46 @@ function Admin() {
       setMensaje('El precio debe ser un número mayor a 0.');
       return;
     }
-
-    let nuevaLista;
-
-    if (idEdicion !== null) {
-      // editar: se reemplazan los datos del producto con ese id
-      nuevaLista = productos.map((p) =>
-        p.id === idEdicion
-          ? { ...p, name: nombre.trim(), price: Number(precio), category: categoria, image: imagen || p.image }
-          : p
-      );
-      setMensaje('Producto actualizado.');
-    } else {
-      // crear: el id nuevo es el mayor que existe + 1
-      let nuevoId = 1;
-      for (let i = 0; i < productos.length; i++) {
-        if (productos[i].id >= nuevoId) {
-          nuevoId = productos[i].id + 1;
-        }
-      }
-      const nuevo = {
-        id: nuevoId,
-        name: nombre.trim(),
-        price: Number(precio),
-        category: categoria,
-        image: imagen || imagenPorDefecto(),
-      };
-      nuevaLista = [...productos, nuevo];
-      setMensaje('Producto agregado.');
+    if (Number(stock) < 0) {
+      setMensaje('El stock no puede ser negativo.');
+      return;
+    }
+    if (!categoriaId) {
+      setMensaje('Selecciona una categoría.');
+      return;
     }
 
-    guardarProductos(nuevaLista);
-    setProductos(nuevaLista);
-    limpiarFormulario();
+    const datos = {
+      name: nombre.trim(),
+      price: Number(precio),
+      stock: Number(stock) || 0,
+      descripcion: descripcion.trim(),
+      categoriaId: Number(categoriaId),
+      image: imagen || imagenPorDefecto(),
+    };
+
+    setGuardando(true);
+
+    try {
+      if (idEdicion !== null) {
+        await actualizarProductoAPI(idEdicion, datos);
+        setMensaje('Producto actualizado.');
+      } else {
+        await crearProductoAPI(datos);
+        setMensaje('Producto agregado.');
+      }
+      await recargarProductos();
+      limpiarFormulario();
+    } catch (error) {
+      setMensaje(error.message);
+    } finally {
+      setGuardando(false);
+    }
   };
 
-  const restaurar = () => {
-    setProductos(restaurarProductos());
-    limpiarFormulario();
-    setMensaje('Se restauraron los productos originales.');
-  };
+  if (cargando) {
+    return <p className="text-center py-5">Cargando panel...</p>;
+  }
 
   return (
     <div className="container py-4">
@@ -109,43 +159,60 @@ function Admin() {
 
         <form onSubmit={guardar} className="row g-3 align-items-end" noValidate>
           <div className="col-md-3">
+            <Text variant='p'>Nombre del articulo:</Text>
             <FormField htmlFor="adm-nombre" label="Nombre">
               <Input id="adm-nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-md-2">
+            <Text variant='p'>Precio:</Text>
             <FormField htmlFor="adm-precio" label="Precio">
               <Input id="adm-precio" type="number" value={precio} onChange={(e) => setPrecio(e.target.value)} />
             </FormField>
           </div>
 
+          <div className="col-md-2">
+            <Text variant='p'>Stock:</Text>
+            <FormField htmlFor="adm-stock" label="Stock">
+              <Input id="adm-stock" type="number" value={stock} onChange={(e) => setStock(e.target.value)} />
+            </FormField>
+          </div>
+
           <div className="col-md-3">
+            <Text variant='p'>Categoría:</Text>
             <FormField htmlFor="adm-categoria" label="Categoría">
               <select
                 id="adm-categoria"
                 className="form-select"
-                value={categoria}
-                onChange={(e) => setCategoria(e.target.value)}
+                value={categoriaId}
+                onChange={(e) => setCategoriaId(e.target.value)}
               >
-                {CATEGORIAS.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                {categorias.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
                   </option>
                 ))}
               </select>
             </FormField>
           </div>
 
-          <div className="col-md-4">
+          <div className="col-md-6">
+            <Text variant='p'>Descripción:</Text>
+            <FormField htmlFor="adm-descripcion" label="Descripción">
+              <Input id="adm-descripcion" value={descripcion} onChange={(e) => setDescripcion(e.target.value)} />
+            </FormField>
+          </div>
+
+          <div className="col-md-6">
             <FormField htmlFor="adm-imagen" label="URL de la imagen (opcional)">
               <Input id="adm-imagen" value={imagen} onChange={(e) => setImagen(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-12 d-flex gap-2">
-            <Button type="submit" className="btn btn-danger">
-              {idEdicion !== null ? 'Guardar cambios' : 'Agregar producto'}
+            <Button type="submit" className="btn btn-danger" disabled={guardando}>
+              {guardando ? 'Guardando...' : idEdicion !== null ? 'Guardar cambios' : 'Agregar producto'}
             </Button>
             {idEdicion !== null && (
               <Button className="btn btn-secondary" onClick={limpiarFormulario}>
@@ -157,12 +224,7 @@ function Admin() {
       </section>
 
       <section className="mb-5">
-        <div className="d-flex justify-content-between align-items-center mb-2">
-          <h2 className="h4 mb-0">Productos ({productos.length})</h2>
-          <Button className="btn btn-outline-secondary btn-sm" onClick={restaurar}>
-            Restaurar productos originales
-          </Button>
-        </div>
+        <h2 className="h4 mb-2">Productos ({productos.length})</h2>
 
         <div className="table-responsive">
           <table className="table table-striped align-middle">
@@ -172,6 +234,7 @@ function Admin() {
                 <th>Nombre</th>
                 <th>Categoría</th>
                 <th>Precio</th>
+                <th>Stock</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -182,6 +245,7 @@ function Admin() {
                   <td>{p.name}</td>
                   <td>{p.category}</td>
                   <td>${p.price}</td>
+                  <td>{p.stock}</td>
                   <td className="d-flex gap-2">
                     <Button className="btn btn-sm btn-primary" onClick={() => editar(p)}>
                       Editar
@@ -210,10 +274,10 @@ function Admin() {
             </thead>
             <tbody>
               {usuarios.map((u) => (
-                <tr key={u.email}>
+                <tr key={u.id}>
                   <td>{u.nombre}</td>
-                  <td>{u.email}</td>
-                  <td>{u.rol}</td>
+                  <td>{u.correo}</td>
+                  <td>{u.nombreRol}</td>
                 </tr>
               ))}
             </tbody>

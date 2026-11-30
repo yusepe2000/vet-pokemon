@@ -19,8 +19,10 @@ import {
   obtenerComunasPorRegionAPI
 } from '../services/usuarioService';
 
+const MSG_PASS = 'La contraseña debe tener entre 4 y 10 caracteres.';
+
 const MSG_CORREO =
-  'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl o @gmail.com.';
+  'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl, @huellitas.cl o @gmail.com.';
 
 export function Registro() {
 
@@ -47,6 +49,8 @@ export function Registro() {
       papellido: '',
       sapellido: '',
       email: '',
+      contrasena: '',
+      confirmar: '',
       fechaNacimiento: '',
       region: '',
       comuna: ''
@@ -180,6 +184,8 @@ export function Registro() {
 
       correo: data.email.trim().toLowerCase(),
 
+      contrasena: data.contrasena,
+
       rol: {
         id: rolCliente
       },
@@ -196,18 +202,15 @@ export function Registro() {
 
       await registrarUsuarioAPI(nuevoUsuario);
 
-      alert(
-        'Usuario registrado correctamente. El inicio de sesión mediante el backend aún no está habilitado.'
-      );
-
-      navigate('/');
+      navigate('/login');
 
     } catch (error) {
 
       console.error(error);
 
+      // el backend explica el motivo (por ejemplo: "El correo ya se encuentra registrado")
       setErrorGeneral(
-        'No se pudo registrar el usuario. Revisa los datos ingresados.'
+        error.message || 'No se pudo registrar el usuario. Revisa los datos ingresados.'
       );
 
     } finally {
@@ -252,8 +255,12 @@ export function Registro() {
               {...register('pnombre', {
                 required: 'Ingresa tu primer nombre.',
                 minLength: {
-                  value: 2,
-                  message: 'Mínimo 2 caracteres.'
+                  value: 3,
+                  message: 'Mínimo 3 caracteres.'
+                },
+                maxLength: {
+                  value: 15,
+                  message: 'Máximo 15 caracteres.'
                 }
               })}
             />
@@ -281,7 +288,15 @@ export function Registro() {
             <Input
               id="reg-papellido"
               {...register('papellido', {
-                required: 'Ingresa tu primer apellido.'
+                required: 'Ingresa tu primer apellido.',
+                minLength: {
+                  value: 3,
+                  message: 'Mínimo 3 caracteres.'
+                },
+                maxLength: {
+                  value: 15,
+                  message: 'Máximo 15 caracteres.'
+                }
               })}
             />
 
@@ -317,6 +332,42 @@ export function Registro() {
                   value: PATRON_CORREO,
                   message: MSG_CORREO
                 }
+              })}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-pass"
+            label="Contraseña"
+            error={errors.contrasena?.message}
+          >
+
+            <Input
+              id="reg-pass"
+              type="password"
+              {...register('contrasena', {
+                required: MSG_PASS,
+                minLength: { value: 4, message: MSG_PASS },
+                maxLength: { value: 10, message: MSG_PASS }
+              })}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-confirmar"
+            label="Confirmar contraseña"
+            error={errors.confirmar?.message}
+          >
+
+            <Input
+              id="reg-confirmar"
+              type="password"
+              {...register('confirmar', {
+                required: 'Repite tu contraseña.',
+                validate: (valor, valores) =>
+                  valor === valores.contrasena || 'Las contraseñas no coinciden.'
               })}
             />
 
