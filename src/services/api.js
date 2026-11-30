@@ -1,6 +1,29 @@
-const API_URL = import.meta.env.PROD
-  ? 'https://vet-pokemon-backend.onrender.com'
-  : import.meta.env.VITE_API_URL || 'http://localhost:8080';
+// En Vite las variables vienen de import.meta.env. En las pruebas (Karma) no existe,
+// por eso el "|| {}": así no se cae.
+const VARIABLES = import.meta.env || {};
+
+// Orden: 1) VITE_API_URL si está definida, 2) en producción la URL de Render, 3) localhost
+const API_URL =
+  VARIABLES.VITE_API_URL ||
+  (VARIABLES.PROD ? 'https://vet-pokemon-backend.onrender.com' : 'http://localhost:8080');
+
+// Saca un mensaje legible de la respuesta de error del backend.
+// El backend responde así: { status, mensaje, errores: { campo: "texto" } }
+function mensajeDeError(texto, estado) {
+  try {
+    const datos = JSON.parse(texto);
+
+    if (datos.errores && Object.keys(datos.errores).length > 0) {
+      return Object.values(datos.errores).join(' ');
+    }
+    if (datos.mensaje) {
+      return datos.mensaje;
+    }
+  } catch {
+    // la respuesta no era JSON; se usa el mensaje por defecto
+  }
+  return 'Error ' + estado;
+}
 
 async function apiRequest(ruta, metodo, datos) {
 
@@ -16,17 +39,20 @@ async function apiRequest(ruta, metodo, datos) {
     opciones.body = JSON.stringify(datos);
   }
 
-  const respuesta = await fetch(
-    `${API_URL}${ruta}`,
-    opciones
-  );
+  let respuesta;
+
+  try {
+    respuesta = await fetch(`${API_URL}${ruta}`, opciones);
+  } catch {
+    // fetch solo falla así cuando no hay conexión o el servidor no responde
+    throw new Error('No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.');
+  }
 
   if (!respuesta.ok) {
-    const mensaje = await respuesta.text();
-
-    throw new Error(
-      `Error HTTP ${respuesta.status}: ${mensaje}`
-    );
+    const texto = await respuesta.text();
+    const error = new Error(mensajeDeError(texto, respuesta.status));
+    error.estado = respuesta.status; // sirve para distinguir 401, 409, etc.
+    throw error;
   }
 
   if (respuesta.status === 204) {
