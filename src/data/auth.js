@@ -1,100 +1,130 @@
-// Autenticación del lado del cliente usando localStorage (sin backend).
-// Es suficiente para el proyecto acadmico, pero las contraseñas se guardan
-// en texto plano en el navegador: NO usar así en producción.
+import { iniciarSesionAPI } from '../services/usuarioService';
 
-const CLAVE_USUARIOS = 'usuariosHuellitas';
-const CLAVE_SESION = 'sesionHuellitas';
+const CLAVE_SESION = 'sesionHuellitasV2';
+
 export const EVENTO_SESION = 'sesion-huellitas';
+
+export const PATRON_CORREO =
+  /^[a-zA-Z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|duocuc\.cl|gmail\.com)$/i;
+
+// Eliminar datos de autenticación antiguos
+
+localStorage.removeItem('usuariosHuellitas');
+localStorage.removeItem('sesionHuellitas');
 
 function avisarCambioSesion() {
   window.dispatchEvent(new Event(EVENTO_SESION));
 }
 
-export const PATRON_CORREO = /^[a-zA-Z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|duocuc\.cl|gmail\.com)$/i;
+// Compatibilidad temporal con el panel de administración
 
-export const usuariosIniciales = [
-  { nombre: 'Enfermera Joy', email: 'admin@duoc.cl', password: 'admin123', fechaNacimiento: '1990-01-01', rol: 'admin' },
-  { nombre: 'Entrenador Demo', email: 'entrenador@duoc.cl', password: 'poke123', fechaNacimiento: '2000-01-01', rol: 'cliente' },
-  
-];
+export const usuariosIniciales = [];
 
 export function obtenerUsuarios() {
-  let guardados = [];
-  try {
-    const dato = JSON.parse(localStorage.getItem(CLAVE_USUARIOS));
-    if (Array.isArray(dato)) guardados = dato;
-  } catch {
-    guardados = [];
-  }
-  const correos = guardados.map((u) => String(u.email || '').toLowerCase());
-  const faltantes = usuariosIniciales.filter((u) => !correos.includes(u.email.toLowerCase()));
-  const lista = [...faltantes, ...guardados];
-  localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(lista));
-  return lista;
+  return [];
 }
 
 export function restaurarUsuarios() {
-  localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuariosIniciales));
-  return usuariosIniciales;
+  return [];
 }
 
-export function autenticar(email, password) {
+// AUTENTICAR CON EL BACKEND
+
+export async function autenticar(email, password) {
   const correo = String(email || '').trim().toLowerCase();
-  return (
-    obtenerUsuarios().find((u) => u.email.toLowerCase() === correo && u.password === password) || null
+
+  const respuesta = await iniciarSesionAPI(
+    correo,
+    password
   );
+
+  if (!respuesta?.idUsuario) {
+    return null;
+  }
+
+  return {
+    id: respuesta.idUsuario,
+    idUsuario: respuesta.idUsuario,
+    nombre: respuesta.nombre,
+    email: correo,
+    rol: String(respuesta.rol || '').toLowerCase(),
+    token: respuesta.token || null
+  };
 }
 
-export function registrarUsuario({ nombre, email, password, fechaNacimiento = '' }) {
-  const correo = String(email || '').trim().toLowerCase();
-  const usuarios = obtenerUsuarios();
-  if (usuarios.some((u) => u.email.toLowerCase() === correo)) {
-    return { ok: false };
-  }
-  const nuevo = {
-    nombre: String(nombre || '').trim(),
-    email: correo,
-    password: String(password || ''),
-    fechaNacimiento,
-    rol: 'cliente',
-  };
-  localStorage.setItem(CLAVE_USUARIOS, JSON.stringify([...usuarios, nuevo]));
-  return { ok: true };
-}
+// VALIDAR EDAD
 
 export function esMayorDeEdad(fechaNacimiento, edadMinima = 18) {
   if (!fechaNacimiento) return false;
-  const nacimiento = new Date(fechaNacimiento);
+
+  const [anio, mes, dia] =
+    fechaNacimiento.split('-').map(Number);
+
+  const nacimiento = new Date(anio, mes - 1, dia);
+
   if (isNaN(nacimiento.getTime())) return false;
+
   const hoy = new Date();
+
   let edad = hoy.getFullYear() - nacimiento.getFullYear();
-  const mes = hoy.getMonth() - nacimiento.getMonth();
-  if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) edad--;
+
+  const diferenciaMes =
+    hoy.getMonth() - nacimiento.getMonth();
+
+  if (
+    diferenciaMes < 0 ||
+    (
+      diferenciaMes === 0 &&
+      hoy.getDate() < nacimiento.getDate()
+    )
+  ) {
+    edad--;
+  }
+
   return edad >= edadMinima;
 }
 
+// OBTENER SESIÓN
+
 export function obtenerSesion() {
   try {
-    return JSON.parse(localStorage.getItem(CLAVE_SESION)) || null;
+    return JSON.parse(
+      localStorage.getItem(CLAVE_SESION)
+    ) || null;
   } catch {
     return null;
   }
 }
 
+// GUARDAR SESIÓN
+
 export function iniciarSesion(usuario) {
   const datos = {
+    id: usuario.idUsuario || usuario.id,
+    idUsuario: usuario.idUsuario || usuario.id,
     nombre: String(usuario.nombre || '').trim(),
     email: String(usuario.email || '').trim().toLowerCase(),
-    rol: usuario.rol || 'cliente',
+    rol: String(usuario.rol || '').toLowerCase(),
+    token: usuario.token || null
   };
-  localStorage.setItem(CLAVE_SESION, JSON.stringify(datos));
+
+  localStorage.setItem(
+    CLAVE_SESION,
+    JSON.stringify(datos)
+  );
+
   avisarCambioSesion();
+
   return datos;
 }
+
+// COMPROBAR ROL PARA LA INTERFAZ
 
 export function esAdmin(sesion) {
   return Boolean(sesion) && sesion.rol === 'admin';
 }
+
+// CERRAR SESIÓN
 
 export function cerrarSesion() {
   localStorage.removeItem(CLAVE_SESION);

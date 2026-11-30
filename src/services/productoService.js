@@ -17,7 +17,8 @@ export async function obtenerProductosAPI() {
     stock: producto.stock,
     category: producto.nombreCategoria,
     type: producto.nombreTipo,
-    image: producto.imagenes?.[0] || ''
+    image: producto.imagenes?.[0] || '',
+    images: producto.imagenes || []
   }));
 }
 
@@ -32,6 +33,20 @@ export async function obtenerCategoriasAPI() {
     .map(categoria => ({
       id: categoria.id,
       name: categoria.nombrecategoria
+    }));
+}
+
+// OBTENER TIPOS
+
+export async function obtenerTiposAPI() {
+  const datos = await apiGet('/api/v1/tipos');
+
+  if (!datos) return [];
+
+  return (datos._embedded?.tipoDTOList || [])
+    .map(tipo => ({
+      id: tipo.id,
+      name: tipo.nombre
     }));
 }
 

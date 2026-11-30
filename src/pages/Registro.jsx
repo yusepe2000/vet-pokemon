@@ -14,13 +14,15 @@ import {
 
 import {
   registrarUsuarioAPI,
-  obtenerRolesAPI,
   obtenerRegionesAPI,
   obtenerComunasPorRegionAPI
 } from '../services/usuarioService';
 
 const MSG_CORREO =
   'Correo inválido. Usa un correo @duoc.cl, @profesor.duoc.cl, @duocuc.cl o @gmail.com.';
+
+const MSG_PASS =
+  'La contraseña debe tener entre 4 y 10 caracteres.';
 
 export function Registro() {
 
@@ -30,7 +32,6 @@ export function Registro() {
   const [errorEdad, setErrorEdad] = useState('');
   const [regiones, setRegiones] = useState([]);
   const [comunas, setComunas] = useState([]);
-  const [rolCliente, setRolCliente] = useState(null);
   const [enviando, setEnviando] = useState(false);
   const [cargando, setCargando] = useState(true);
 
@@ -47,6 +48,8 @@ export function Registro() {
       papellido: '',
       sapellido: '',
       email: '',
+      password: '',
+      password2: '',
       fechaNacimiento: '',
       region: '',
       comuna: ''
@@ -54,8 +57,9 @@ export function Registro() {
   });
 
   const regionSeleccionada = watch('region');
+  const password = watch('password');
 
-  // CARGAR REGIONES Y ROLES
+  // CARGAR REGIONES
 
   useEffect(() => {
 
@@ -63,30 +67,16 @@ export function Registro() {
 
       try {
 
-        const [regionesAPI, rolesAPI] =
-          await Promise.all([
-            obtenerRegionesAPI(),
-            obtenerRolesAPI()
-          ]);
+        const datos = await obtenerRegionesAPI();
 
-        setRegiones(regionesAPI);
-
-        const cliente = rolesAPI.find(
-          rol => rol.nombrerol === 'CLIENTE'
-        );
-
-        if (!cliente) {
-          throw new Error('No existe el rol CLIENTE.');
-        }
-
-        setRolCliente(cliente.id);
+        setRegiones(datos);
 
       } catch (error) {
 
         console.error(error);
 
         setErrorGeneral(
-          'No se pudieron cargar los datos del registro.'
+          'No se pudieron cargar las regiones.'
         );
 
       } finally {
@@ -100,7 +90,7 @@ export function Registro() {
 
   }, []);
 
-  // CARGAR COMUNAS SEGÚN REGIÓN
+  // CARGAR COMUNAS
 
   useEffect(() => {
 
@@ -160,15 +150,6 @@ export function Registro() {
       return;
     }
 
-    if (!rolCliente) {
-
-      setErrorGeneral(
-        'No se encontró el rol de cliente.'
-      );
-
-      return;
-    }
-
     const nuevoUsuario = {
 
       pnombre: data.pnombre.trim(),
@@ -180,9 +161,7 @@ export function Registro() {
 
       correo: data.email.trim().toLowerCase(),
 
-      rol: {
-        id: rolCliente
-      },
+      contrasena: data.password,
 
       comuna: {
         id: Number(data.comuna)
@@ -197,18 +176,28 @@ export function Registro() {
       await registrarUsuarioAPI(nuevoUsuario);
 
       alert(
-        'Usuario registrado correctamente. El inicio de sesión mediante el backend aún no está habilitado.'
+        'Usuario registrado correctamente. Ya puedes iniciar sesión.'
       );
 
-      navigate('/');
+      navigate('/login');
 
     } catch (error) {
 
       console.error(error);
 
-      setErrorGeneral(
-        'No se pudo registrar el usuario. Revisa los datos ingresados.'
-      );
+      if (error.message.includes('409')) {
+
+        setErrorGeneral(
+          'El registro presenta un conflicto. Comprueba si el correo ya está registrado.'
+        );
+
+      } else {
+
+        setErrorGeneral(
+          'No se pudo registrar el usuario. Revisa los datos ingresados.'
+        );
+
+      }
 
     } finally {
 
@@ -323,6 +312,49 @@ export function Registro() {
           </FormField>
 
           <FormField
+            htmlFor="reg-password"
+            label="Contraseña"
+            error={errors.password?.message}
+          >
+
+            <Input
+              id="reg-password"
+              type="password"
+              {...register('password', {
+                required: MSG_PASS,
+                minLength: {
+                  value: 4,
+                  message: MSG_PASS
+                },
+                maxLength: {
+                  value: 10,
+                  message: MSG_PASS
+                }
+              })}
+            />
+
+          </FormField>
+
+          <FormField
+            htmlFor="reg-password2"
+            label="Confirmar contraseña"
+            error={errors.password2?.message}
+          >
+
+            <Input
+              id="reg-password2"
+              type="password"
+              {...register('password2', {
+                required: 'Confirma tu contraseña.',
+                validate: valor =>
+                  valor === password ||
+                  'Las contraseñas no coinciden.'
+              })}
+            />
+
+          </FormField>
+
+          <FormField
             htmlFor="reg-fecha"
             label="Fecha de nacimiento"
             error={
@@ -385,7 +417,10 @@ export function Registro() {
             <select
               id="reg-comuna"
               className="form-select"
-              disabled={!regionSeleccionada || !comunas.length}
+              disabled={
+                !regionSeleccionada ||
+                !comunas.length
+              }
               {...register('comuna', {
                 required: 'Selecciona una comuna.'
               })}
@@ -416,7 +451,7 @@ export function Registro() {
             disabled={
               enviando ||
               cargando ||
-              !rolCliente
+              !comunas.length
             }
           >
 

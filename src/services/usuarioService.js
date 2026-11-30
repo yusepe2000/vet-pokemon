@@ -39,3 +39,10 @@ export async function obtenerComunasPorRegionAPI(idRegion) {
 
   return datos?._embedded?.comunaDTOList || [];
 }
+
+export function iniciarSesionAPI(correo, contrasena) {
+  return apiPost('/api/v1/usuarios/login', {
+    correo,
+    contrasena
+  });
+}
