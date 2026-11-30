@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
+
 import Header from './components/organisms/Header';
 import Blog from './pages/Blog';
 import Footer from './components/organisms/Footer';
@@ -15,26 +16,61 @@ import Checkout from './pages/Checkout';
 import Servicios from './pages/Servicios';
 
 function App() {
+
   const [carrito, setCarrito] = useState([]);
 
   const agregar = (producto) => {
-    setCarrito(actual => [...actual, producto]);
+
+    if (!producto) return;
+
+    const cantidad = carrito.filter(
+      p => p.id === producto.id
+    ).length;
+
+    if (cantidad >= Number(producto.stock)) {
+
+      alert('No hay más unidades disponibles.');
+
+      return;
+    }
+
+    setCarrito(actual => {
+
+      const unidades = actual.filter(
+        p => p.id === producto.id
+      ).length;
+
+      if (unidades >= Number(producto.stock)) {
+        return actual;
+      }
+
+      return [...actual, producto];
+    });
   };
 
   const quitar = (indice) => {
+
     setCarrito(actual =>
       actual.filter((producto, i) => i !== indice)
     );
   };
 
   const eliminar = (id) => {
+
     setCarrito(actual => {
+
       const indice = actual.findIndex(
         producto => producto.id === id
       );
 
-      return actual.filter((producto, i) => i !== indice);
+      return actual.filter(
+        (producto, i) => i !== indice
+      );
     });
+  };
+
+  const vaciarCarrito = () => {
+    setCarrito([]);
   };
 
   const total = carrito.reduce(
@@ -44,6 +80,7 @@ function App() {
 
   return (
     <>
+
       <Header
         carrito={carrito}
         total={total}
@@ -51,8 +88,13 @@ function App() {
       />
 
       <Routes>
+
         <Route path="/" element={<Home />} />
-        <Route path="/nosotros" element={<AboutUs />} />
+
+        <Route
+          path="/nosotros"
+          element={<AboutUs />}
+        />
 
         <Route
           path="/products"
@@ -65,8 +107,13 @@ function App() {
         />
 
         <Route path="/blog" element={<Blog />} />
+
         <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Registro />} />
+
+        <Route
+          path="/registro"
+          element={<Registro />}
+        />
 
         <Route
           path="/admin"
@@ -76,31 +123,39 @@ function App() {
             </AdminLock>
           }
         />
-        <Route
-            path="/carrito"
-            element={
-              <Carrito
-                carrito={carrito}
-                agregar={agregar}
-                quitar={quitar}
-                total={total}
-              />
-            }
-          />
 
-          <Route
-            path="/checkout"
-            element={
-              <Checkout
-                carrito={carrito}
-                total={total}
-              />
-            }
-          />
-          <Route path="/servicios" element={<Servicios />} />
+        <Route
+          path="/carrito"
+          element={
+            <Carrito
+              carrito={carrito}
+              agregar={agregar}
+              quitar={quitar}
+              total={total}
+            />
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            <Checkout
+              carrito={carrito}
+              total={total}
+              vaciarCarrito={vaciarCarrito}
+            />
+          }
+        />
+
+        <Route
+          path="/servicios"
+          element={<Servicios />}
+        />
+
       </Routes>
 
       <Footer />
+
     </>
   );
 }

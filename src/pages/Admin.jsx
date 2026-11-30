@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Button from '../components/atoms/Button';
 import Input from '../components/atoms/Input';
 import FormField from '../components/molecules/FormField';
-import { obtenerUsuarios } from '../data/auth';
+import { obtenerUsuariosAPI } from '../services/usuarioService';
 import { subirImagenAPI } from '../services/imagenService';
 
 import {
@@ -20,7 +20,8 @@ function Admin() {
   const [categorias, setCategorias] = useState([]);
   const [tipos, setTipos] = useState([]);
 
-  const usuarios = obtenerUsuarios();
+  const [usuarios, setUsuarios] = useState([]);
+  const [errorUsuarios, setErrorUsuarios] = useState('');
 
   const [idEdicion, setIdEdicion] = useState(null);
   const [nombre, setNombre] = useState('');
@@ -69,8 +70,33 @@ function Admin() {
   };
 
   useEffect(() => {
-    cargarDatos();
-  }, []);
+  cargarDatos();
+
+  async function cargarUsuarios() {
+
+    try {
+
+      const datos = await obtenerUsuariosAPI();
+
+      setUsuarios(datos.map(u => ({
+        id: u.id,
+        nombre: u.nombre,
+        email: u.correo,
+        rol: u.nombreRol
+      })));
+
+    } catch (error) {
+
+      console.error(error);
+      setErrorUsuarios('No se pudieron cargar los usuarios.');
+
+    }
+
+  }
+
+  cargarUsuarios();
+
+    }, []);
 
   // LIMPIAR FORMULARIO
 
@@ -398,13 +424,15 @@ function Admin() {
 
       <section className="mb-5">
 
-        <h2 className="h4">
+       <h2 className="h4">
+            Usuarios ({usuarios.length})
+          </h2>
 
-          {idEdicion !== null
-            ? 'Editar producto'
-            : 'Agregar producto'}
-
-        </h2>
+          {errorUsuarios && (
+            <div className="alert alert-danger">
+              {errorUsuarios}
+            </div>
+          )}
 
         <form
           onSubmit={guardar}
