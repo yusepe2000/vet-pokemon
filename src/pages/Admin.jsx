@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import Button from '../components/atoms/Button';
 import Input from '../components/atoms/Input';
 import FormField from '../components/molecules/FormField';
-import Text from '../components/atoms/Text';
 import { obtenerUsuariosAPI } from '../services/usuarioService';
 import {
   obtenerProductosAPI,
@@ -12,6 +11,7 @@ import {
   eliminarProductoAPI,
 } from '../services/productoService';
 import { imagenPorDefecto } from '../data/inventario';
+import { convertirAWebP, subirImagenAImgBB } from '../services/imagenService';
 
 function Admin() {
   const [productos, setProductos] = useState([]);
@@ -27,7 +27,12 @@ function Admin() {
   const [stock, setStock] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [categoriaId, setCategoriaId] = useState(''); // el backend pide el ID de la categoría
-  const [imagen, setImagen] = useState('');
+  const [imagen, setImagen] = useState('');            // URL de la imagen que ya tiene el producto
+  const [imagenWebp, setImagenWebp] = useState(null);   // imagen nueva ya convertida a WebP (aún sin subir)
+  const [nombreWebp, setNombreWebp] = useState('');     // nombre del archivo .webp
+  const [vistaPrevia, setVistaPrevia] = useState('');   // lo que se ve en pantalla
+  const [convirtiendo, setConvirtiendo] = useState(false);
+  const [claveArchivo, setClaveArchivo] = useState(0);  // sirve para vaciar el campo de archivo
   const [mensaje, setMensaje] = useState('');
 
   // al abrir el panel traemos productos, usuarios y categorías del backend
@@ -53,6 +58,39 @@ function Admin() {
     cargarDatos();
   }, []);
 
+  // descarta la imagen nueva elegida y vacía el campo de archivo
+  const quitarImagenNueva = () => {
+    if (imagenWebp) URL.revokeObjectURL(vistaPrevia); // libera la memoria de la vista previa
+    setImagenWebp(null);
+    setNombreWebp('');
+    setClaveArchivo(claveArchivo + 1);
+  };
+
+  // cuando el administrador elige una imagen: se convierte a WebP al instante
+  // y se muestra la vista previa de lo que realmente se va a subir
+  const elegirArchivo = async (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+
+    setMensaje('');
+    setConvirtiendo(true);
+
+    try {
+      const webp = await convertirAWebP(archivo);
+
+      if (imagenWebp) URL.revokeObjectURL(vistaPrevia);
+
+      setImagenWebp(webp);
+      setNombreWebp(archivo.name.replace(/\.[^.]+$/, '') + '.webp');
+      setVistaPrevia(URL.createObjectURL(webp));
+    } catch (error) {
+      setMensaje(error.message);
+      setClaveArchivo(claveArchivo + 1); // vacía el campo de archivo
+    } finally {
+      setConvirtiendo(false);
+    }
+  };
+
   const limpiarFormulario = () => {
     setIdEdicion(null);
     setNombre('');
@@ -61,6 +99,8 @@ function Admin() {
     setDescripcion('');
     if (categorias.length > 0) setCategoriaId(String(categorias[0].id));
     setImagen('');
+    quitarImagenNueva();
+    setVistaPrevia('');
   };
 
   // pasa los datos del producto al formulario para editarlo
@@ -74,6 +114,8 @@ function Admin() {
     const categoriaDelProducto = categorias.find((c) => c.name === producto.category);
     if (categoriaDelProducto) setCategoriaId(String(categoriaDelProducto.id));
     setImagen(producto.image);
+    quitarImagenNueva();
+    setVistaPrevia(producto.image);
     setMensaje('');
   };
 
@@ -118,12 +160,21 @@ function Admin() {
       stock: Number(stock) || 0,
       descripcion: descripcion.trim(),
       categoriaId: Number(categoriaId),
-      image: imagen || imagenPorDefecto(),
+      image: imagen,
     };
 
     setGuardando(true);
 
     try {
+      // Si se eligió una imagen nueva: se sube el WebP a ImgBB y usamos la URL que devuelve.
+      // Si no, se queda la imagen que ya tenía el producto (o la de por defecto).
+      if (imagenWebp) {
+        datos.image = await subirImagenAImgBB(imagenWebp, nombreWebp);
+      }
+      if (!datos.image) {
+        datos.image = imagenPorDefecto();
+      }
+
       if (idEdicion !== null) {
         await actualizarProductoAPI(idEdicion, datos);
         setMensaje('Producto actualizado.');
@@ -159,28 +210,24 @@ function Admin() {
 
         <form onSubmit={guardar} className="row g-3 align-items-end" noValidate>
           <div className="col-md-3">
-            <Text variant='p'>Nombre del articulo:</Text>
             <FormField htmlFor="adm-nombre" label="Nombre">
               <Input id="adm-nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-md-2">
-            <Text variant='p'>Precio:</Text>
             <FormField htmlFor="adm-precio" label="Precio">
               <Input id="adm-precio" type="number" value={precio} onChange={(e) => setPrecio(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-md-2">
-            <Text variant='p'>Stock:</Text>
             <FormField htmlFor="adm-stock" label="Stock">
               <Input id="adm-stock" type="number" value={stock} onChange={(e) => setStock(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-md-3">
-            <Text variant='p'>Categoría:</Text>
             <FormField htmlFor="adm-categoria" label="Categoría">
               <select
                 id="adm-categoria"
@@ -198,20 +245,42 @@ function Admin() {
           </div>
 
           <div className="col-md-6">
-            <Text variant='p'>Descripción:</Text>
             <FormField htmlFor="adm-descripcion" label="Descripción">
               <Input id="adm-descripcion" value={descripcion} onChange={(e) => setDescripcion(e.target.value)} />
             </FormField>
           </div>
 
           <div className="col-md-6">
-            <FormField htmlFor="adm-imagen" label="URL de la imagen (opcional)">
-              <Input id="adm-imagen" value={imagen} onChange={(e) => setImagen(e.target.value)} />
+            <FormField htmlFor="adm-imagen" label="Imagen (PNG, JPG, WebP...)">
+              <Input
+                id="adm-imagen"
+                type="file"
+                accept="image/*"
+                key={claveArchivo}
+                onChange={elegirArchivo}
+              />
             </FormField>
+
+            {convirtiendo && <p className="mb-0 mt-2">Convirtiendo a WebP...</p>}
+
+            {vistaPrevia && !convirtiendo && (
+              <div className="mt-2">
+                <img
+                  src={vistaPrevia}
+                  alt="Vista previa del producto"
+                  style={{ maxHeight: '110px' }}
+                />
+                {imagenWebp && (
+                  <p className="mb-0 small">
+                    Convertida a WebP ({Math.round(imagenWebp.size / 1024)} KB). Se sube al guardar.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="col-12 d-flex gap-2">
-            <Button type="submit" className="btn btn-danger" disabled={guardando}>
+            <Button type="submit" className="btn btn-danger" disabled={guardando || convirtiendo}>
               {guardando ? 'Guardando...' : idEdicion !== null ? 'Guardar cambios' : 'Agregar producto'}
             </Button>
             {idEdicion !== null && (
