@@ -1,42 +1,13 @@
 import productosIniciales from './Products.js';
 import piedraFuego from './image/piedra-fuego.webp';
 
-const CLAVE_PRODUCTOS = 'productosHuellitas';
+// Los productos ahora vienen del backend (ver src/services/productoService.js).
+// Este archivo solo sirve para elegir qué imagen mostrar.
 
-export const CATEGORIAS = [
-  'Pokeballs',
-  'Caramelos',
-  'Piedras Evolutivas'
-];
-
-export function obtenerProductos() {
-  try {
-    const guardados = JSON.parse(
-      localStorage.getItem(CLAVE_PRODUCTOS)
-    );
-
-    if (Array.isArray(guardados)) return guardados;
-  } catch {
-    // Utilizar productos iniciales.
-  }
-
-  return productosIniciales;
-}
-
-export function guardarProductos(lista) {
-  localStorage.setItem(
-    CLAVE_PRODUCTOS,
-    JSON.stringify(lista)
-  );
-}
-
-export function restaurarProductos() {
-  localStorage.removeItem(CLAVE_PRODUCTOS);
-  return productosIniciales;
-}
-
+// Imagen que se usa si el administrador crea un producto sin imagen.
+// Debe ser una URL completa (https://...), porque el backend no acepta rutas del proyecto.
 export function imagenPorDefecto() {
-  return productosIniciales[0].image;
+  return 'https://placehold.co/400x300?text=Producto';
 }
 
 function normalizarNombre(nombre) {
@@ -55,6 +26,12 @@ export function recuperarImagenes(productosAPI) {
 
   return productosAPI.map(producto => {
 
+    // Si la imagen fue subida a ImgBB (por el administrador), se respeta siempre.
+    if (String(producto.image).includes('ibb.co')) {
+      return producto;
+    }
+
+    // Si no, se usa la imagen local del proyecto cuando existe una con el mismo nombre.
     const nombre = normalizarNombre(producto.name);
 
     const original = productosIniciales.find(
