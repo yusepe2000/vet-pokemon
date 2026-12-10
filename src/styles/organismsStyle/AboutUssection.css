@@ -1,38 +1,532 @@
+
+/* =====================================
+   PÁGINA NOSOTROS
+===================================== */
+
+.pagina-nosotros {
+    width: 100%;
+    background: #ffffff;
+    color: var(--color-texto);
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.nosotros-encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 5%;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #F1F0F8,
+        #faf0ef
+    );
+}
+
+.nosotros-etiqueta {
+    display: inline-block;
+
+    padding: 8px 16px;
+    margin-bottom: 20px;
+
+    background: #fae9e7;
+    color: #a63d36;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.nosotros-encabezado h1 {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2.3rem, 4vw, 3.7rem);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -1px;
+
+    margin-bottom: 20px;
+}
+
+.nosotros-encabezado h1 span {
+    color: var(--color-primario);
+}
+
+.nosotros-encabezado p {
+    font-size: 1.15rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+.nosotros-linea {
+    width: 55px;
+    height: 4px;
+
+    margin-top: 25px;
+
+    border-radius: 5px;
+    background: var(--color-primario);
+}
+
+/* =====================================
+   QUIÉNES SOMOS
+===================================== */
+
 .seccion-nosotros {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     align-items: center;
-    gap: 60px;
-    background-color: #fceee1;
-    padding: 60px;
+    gap: 65px;
+
+    width: 90%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 75px 0;
+
+    background: white;
 }
- 
-.seccion-nosotros h2 {
-    font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
-    font-weight: 800;
-    line-height: 1.1;
-    margin: 0;
+
+.nosotros-foto {
+    position: relative;
+
+    padding: 15px;
+
+    background: var(--color-fondo);
+    border-radius: 28px;
 }
- 
-.seccion-nosotros p {
-    font-size: var(--texto-base);
-    line-height: 1.6;
-    color: var(--color-texto);
-    text-align: left;
-    margin: 0;
-}
- 
+
 .img-nosotros {
+    display: block;
+
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    max-height: 450px;
+    height: 450px;
+
     object-fit: cover;
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    border-radius: 20px;
 }
- 
+
+.nosotros-antiguedad {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 25px;
+
+    background: white;
+    border-radius: 15px;
+    border-left: 4px solid var(--color-primario);
+
+    box-shadow: 0 8px 25px #00000015;
+}
+
+.nosotros-antiguedad strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-primario);
+}
+
+.nosotros-antiguedad span {
+    color: #666;
+    font-size: .9rem;
+}
+
+.nosotros-presentacion {
+    min-width: 0;
+}
+
+.texto-nosotros h2 {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.9rem, 3vw, 3.1rem);
+
+    font-weight: 800;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+    color: var(--color-texto);
+}
+
+.texto-nosotros p,
+.nosotros-parrafo {
+    color: #666;
+
+    font-size: 1.15rem;
+    line-height: 1.85;
+
+    text-align: left;
+}
+
+.nosotros-parrafo {
+    margin-top: 20px;
+}
+
+/* =====================================
+   MISIÓN Y VISIÓN
+===================================== */
+
+.nosotros-proposito {
+    padding: 60px 5%;
+    background: var(--color-fondo);
+}
+
+.nosotros-proposito-contenido {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.nosotros-proposito-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 38px;
+
+    background: white;
+    border: 1px solid #e7e4ed;
+    border-radius: 20px;
+
+    box-shadow: 0 4px 18px #00000005;
+}
+
+.nosotros-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    background: #fbe8e7;
+    color: #C85048;
+
+    border-radius: 17px;
+    margin-bottom: 22px;
+}
+
+.nosotros-icono.icono-celeste {
+    background: #e3f0fc;
+    color: #3578b0;
+}
+
+.nosotros-proposito-card h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+
+    margin-bottom: 16px;
+}
+
+.nosotros-proposito-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+
+    color: #666;
+    text-align: left;
+}
+
+/* =====================================
+   VALORES
+===================================== */
+
+.nosotros-valores {
+    max-width: 1500px;
+
+    margin: 0 auto;
+    padding: 75px 5%;
+}
+
+.nosotros-valores-titulo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.nosotros-valores-titulo h2 {
+    font-size: clamp(1.9rem, 3vw, 3rem);
+    font-weight: 800;
+
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.nosotros-valores-titulo h2 span {
+    color: var(--color-primario);
+}
+
+.nosotros-valores-titulo p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.nosotros-valores-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.nosotros-valor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px 20px;
+
+    border: 1px solid #e7e4ed;
+    border-radius: 20px;
+
+    background: white;
+
+    text-align: center;
+
+    transition:
+        transform .25s,
+        box-shadow .25s;
+}
+
+.nosotros-valor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #0000000c;
+}
+
+.nosotros-valor-card:nth-child(even)
+.nosotros-icono {
+    background: #e3f0fc;
+    color: #3578b0;
+}
+
+.nosotros-valor-card h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 750;
+    font-size: 1.3rem;
+
+    margin-bottom: 12px;
+}
+
+.nosotros-valor-card p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =====================================
+   COMPROMISO FINAL
+===================================== */
+
+.nosotros-compromiso {
+    padding: 0 5% 65px;
+}
+
+.nosotros-compromiso-contenido {
+    display: grid;
+
+    grid-template-columns:
+        1.2fr 1fr;
+
+    align-items: center;
+    gap: 45px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+
+    padding: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #a63d36,
+        #C85048
+    );
+
+    border-radius: 26px;
+
+    color: white;
+}
+
+.nosotros-compromiso .nosotros-etiqueta {
+    background: #ffffff25;
+    color: white;
+}
+
+.nosotros-compromiso h2 {
+    font-size: clamp(1.9rem, 3vw, 3rem);
+
+    font-weight: 800;
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.nosotros-compromiso p {
+    color: #fff1ef;
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+
+    text-align: left;
+
+    margin-bottom: 25px;
+}
+
+.nosotros-compromiso img {
+    width: 100%;
+    max-height: 340px;
+
+    object-fit: contain;
+    border-radius: 20px;
+
+    display: block;
+    margin: auto;
+}
+
+.nosotros-boton {
+    display: inline-block;
+
+    background: white;
+    color: #a63d36;
+
+    padding: 14px 24px;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+    font-weight: 750;
+
+    text-decoration: none;
+
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+.nosotros-boton:hover {
+    background: #fae9e7;
+    color: #a63d36;
+    transform: translateY(-2px);
+}
+
+.nosotros-boton:focus-visible {
+    outline: 3px solid #70B8F0;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .seccion-nosotros {
+        gap: 30px;
+    }
+
+    .img-nosotros {
+        height: 380px;
+    }
+
+    .nosotros-valores-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
 @media (max-width: 768px) {
+
+    .nosotros-encabezado {
+        padding: 45px 20px;
+    }
+
     .seccion-nosotros {
         grid-template-columns: 1fr;
+        padding: 40px 0;
+        gap: 30px;
+    }
+
+    .img-nosotros {
+        height: 350px;
+    }
+
+    .nosotros-proposito {
+        padding: 40px 5%;
+    }
+
+    .nosotros-proposito-contenido {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .nosotros-proposito-card {
+        padding: 25px;
+    }
+
+    .nosotros-valores {
+        padding: 45px 5%;
+    }
+
+    .nosotros-compromiso-contenido {
+        grid-template-columns: 1fr;
+        padding: 30px;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .img-nosotros {
+        height: 280px;
+    }
+
+    .nosotros-antiguedad {
+        bottom: 25px;
+        left: 25px;
+        padding: 12px 18px;
+    }
+
+    .nosotros-valores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-valor-card {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nosotros-valor-card,
+    .nosotros-boton {
+        transition: none;
+    }
+
+    .nosotros-valor-card:hover,
+    .nosotros-boton:hover {
+        transform: none;
     }
 }

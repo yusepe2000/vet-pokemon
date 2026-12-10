@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 
 import posts from '../../data/Blog';
@@ -67,10 +68,10 @@ function BlogSection() {
         });
 
         setBlogs(
-            blogsAdaptados.length > 0
-              ? blogsAdaptados
-              : posts
-          );
+          blogsAdaptados.length > 0
+            ? blogsAdaptados
+            : posts
+        );
 
       } catch (error) {
 
@@ -93,30 +94,62 @@ function BlogSection() {
 
     <section id="Blog" className="seccion-blog">
 
-      <h2>Noticias desde el Centro Pokémon</h2>
+      {/* ENCABEZADO */}
 
-      {cargando && (
-        <p>Cargando noticias...</p>
-      )}
+      <div className="blog-encabezado">
 
-      {error && (
-        <p role="alert">{error}</p>
-      )}
+        <span className="blog-etiqueta">
+          NUESTRO BLOG
+        </span>
 
-      {!cargando && !error && blogs.length === 0 && (
-        <p>No hay noticias publicadas todavía.</p>
-      )}
+        <h2>
+          Noticias desde el
+          <span> Centro Pokémon</span>
+        </h2>
 
-      <div className="blog-grid">
+        <p>
+          Historias, consejos y novedades para cuidar
+          la salud y el bienestar de tus compañeros Pokémon.
+        </p>
 
-        {blogs.map(post => (
+        <div className="blog-linea"></div>
 
-          <BlogCard
-            key={post.id}
-            post={post}
-          />
+      </div>
 
-        ))}
+      {/* CONTENIDO */}
+
+      <div className="blog-contenido">
+
+        {cargando && (
+          <p className="blog-estado">
+            Cargando noticias...
+          </p>
+        )}
+
+        {error && (
+          <p className="blog-estado blog-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!cargando && !error && blogs.length === 0 && (
+          <p className="blog-estado">
+            No hay noticias publicadas todavía.
+          </p>
+        )}
+
+        <div className="blog-grid">
+
+          {blogs.map(post => (
+
+            <BlogCard
+              key={post.id}
+              post={post}
+            />
+
+          ))}
+
+        </div>
 
       </div>
 

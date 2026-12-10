@@ -1,8 +1,13 @@
+
+/* =====================================
+   ESTILOS GENERALES DE NOSOTROS
+===================================== */
+
 .seccion-index {
     padding: var(--espacio-seccion);
     background-color: var(--color-fondo);
 }
- 
+
 #Nosotros {
     display: flex;
     align-items: center;
@@ -12,52 +17,441 @@
     margin: 0 auto;
     flex-wrap: wrap;
 }
- 
+
 .nosotros-imagen {
     flex: 1;
-    min-width: 300px;
+    min-width: 0;
 }
- 
+
 .imgPoke {
     width: 100%;
-    max-width: 450px;
-    border-radius: var(--radio-grande);
+    max-width: 500px;
+    border-radius: 24px;
     display: block;
     margin: 0 auto;
 }
- 
+
 .nosotros-texto {
     flex: 1;
-    min-width: 300px;
+    min-width: 0;
 }
- 
+
 .nosotros-texto h2 {
     font-size: var(--titulo-seccion);
     margin-bottom: 20px;
 }
- 
+
 .titulo-rojo {
     color: #A82029;
 }
- 
+
 .titulo-celeste {
     color: #70B8F0;
 }
- 
+
 .nosotros-texto p {
     font-size: var(--texto-base);
-    line-height: 1.6;
+    line-height: 1.8;
     color: var(--color-texto);
     text-align: left;
     margin-bottom: 30px;
 }
- 
+
+/* =====================================
+   PORTADA PRINCIPAL
+===================================== */
+
+.inicio-huellitas {
+    background: white;
+    color: var(--color-texto);
+}
+
+.inicio-hero {
+    padding: 65px 5%;
+    background: white;
+}
+
+.inicio-hero-contenido {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.inicio-hero-texto {
+    min-width: 0;
+}
+
+.inicio-etiqueta {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 22px;
+
+    border-radius: 30px;
+    background: #fae9e7;
+    color: #a63d36;
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.inicio-hero h1 {
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.inicio-hero h1 span {
+    color: var(--color-primario);
+}
+
+.inicio-hero-texto p {
+    font-size: 1.2rem;
+    color: #666;
+    text-align: left;
+    line-height: 1.75;
+    max-width: 590px;
+    margin-bottom: 28px;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.inicio-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.inicio-btn-principal,
+.inicio-btn-secundario,
+.inicio-btn-blanco {
+    display: inline-block;
+    padding: 15px 23px;
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        transform .2s,
+        box-shadow .2s;
+}
+
+.inicio-btn-principal {
+    background: var(--color-header);
+    color: white;
+    box-shadow: 0 6px 18px #dc0a0a20;
+}
+
+.inicio-btn-principal:hover {
+    background: #b90808;
+    transform: translateY(-2px);
+}
+
+.inicio-btn-secundario {
+    background: white;
+    color: var(--color-primario-oscuro);
+    border-color: #e3aaa6;
+}
+
+.inicio-btn-secundario:hover {
+    background: #fae9e7;
+}
+
+.inicio-btn-blanco {
+    background: white;
+    color: var(--color-primario-oscuro);
+}
+
+.inicio-btn-blanco:hover {
+    background: #fff1ef;
+}
+
+.inicio-huellitas button:focus-visible,
+.inicio-huellitas a:focus-visible {
+    outline: 3px solid #70B8F0;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   BENEFICIOS
+===================================== */
+
+.inicio-beneficios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 32px;
+}
+
+.inicio-beneficios span {
+    color: #a63d36;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* =====================================
+   IMAGEN PRINCIPAL
+===================================== */
+
+.inicio-hero-imagen {
+    position: relative;
+    min-width: 0;
+    padding: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #F1F0F8,
+        #e2effb
+    );
+
+    border-radius: 35px;
+}
+
+.inicio-hero-imagen > img {
+    display: block;
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.inicio-imagen-etiqueta {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: white;
+    padding: 16px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px #00000015;
+}
+
+.inicio-corazon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #fbe8e7;
+    color: var(--color-primario);
+
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.inicio-imagen-etiqueta strong {
+    display: block;
+    font-size: 15px;
+}
+
+.inicio-imagen-etiqueta small {
+    display: block;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* =====================================
+   SECCIÓN NOSOTROS EN INICIO
+===================================== */
+
+.inicio-huellitas .seccion-index {
+    padding: 80px 5%;
+    background: white;
+}
+
+.inicio-huellitas #Nosotros {
+    max-width: 1300px;
+    gap: 70px;
+}
+
+.inicio-huellitas .nosotros-imagen {
+    padding: 25px;
+    border-radius: 30px;
+    background: #F1F0F8;
+}
+
+.inicio-huellitas .nosotros-texto h2 {
+    font-weight: 800;
+    font-size: clamp(2rem, 3vw, 3.2rem);
+    line-height: 1.2;
+}
+
+/* =====================================
+   BANNER TIENDA
+===================================== */
+
+.inicio-tienda {
+    max-width: 1400px;
+    margin: 10px auto 60px;
+    width: 90%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    padding: 50px;
+    border-radius: 26px;
+
+    background: linear-gradient(
+        120deg,
+        #a63d36,
+        #C85048
+    );
+
+    color: white;
+}
+
+.inicio-tienda .inicio-etiqueta {
+    background: #ffffff22;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.inicio-tienda h2 {
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.inicio-tienda p {
+    color: #fff1ef;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+.inicio-tienda button {
+    flex-shrink: 0;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .inicio-hero-contenido {
+        gap: 30px;
+    }
+
+    .inicio-hero-imagen > img {
+        height: 400px;
+    }
+
+    .inicio-hero h1 {
+        letter-spacing: -1px;
+    }
+}
+
 @media (max-width: 800px) {
+
+    .inicio-hero {
+        padding: 35px 6%;
+    }
+
+    .inicio-hero-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-hero-imagen > img {
+        height: 350px;
+    }
+
     #Nosotros {
         flex-direction: column;
-        text-align: center;
     }
+
+    .inicio-huellitas #Nosotros {
+        gap: 30px;
+        align-items: stretch;
+    }
+
     .nosotros-texto p {
-        text-align: center;
+        text-align: left;
+    }
+
+    .inicio-tienda {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .inicio-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .inicio-hero-texto p {
+        font-size: 1.05rem;
+    }
+
+    .inicio-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inicio-hero-imagen {
+        padding: 10px;
+        border-radius: 22px;
+    }
+
+    .inicio-hero-imagen > img {
+        height: 290px;
+        border-radius: 16px;
+    }
+
+    .inicio-imagen-etiqueta {
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .inicio-huellitas .seccion-index {
+        padding: 40px 6%;
+    }
+
+    .inicio-beneficios {
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .inicio-huellitas button {
+        transition: none;
+    }
+
+    .inicio-huellitas button:hover {
+        transform: none;
     }
 }

@@ -1,13 +1,8 @@
+
 import { useState, useEffect } from 'react';
 
-import {
-  obtenerProductosAPI
-} from '../services/productoService';
-
-import {
-  recuperarImagenes,
-  CATEGORIAS
-} from '../data/inventario';
+import { obtenerProductosAPI } from '../services/productoService';
+import { recuperarImagenes } from '../data/inventario';
 
 import ProductCard from '../components/molecules/ProductCard';
 import ProductStock from '../components/organisms/ProductStock';
@@ -40,13 +35,7 @@ function Products({ agregar, eliminar }) {
         const productosCompletos =
           recuperarImagenes(productosAPI);
 
-        setProducts(
-  productosCompletos.filter(p =>
-    CATEGORIAS.some(categoria =>
-      normalizar(categoria) === normalizar(p.category)
-    )
-  )
-);
+        setProducts(productosCompletos);
 
       } catch (error) {
 
@@ -58,81 +47,117 @@ function Products({ agregar, eliminar }) {
         setCargando(false);
 
       }
-
     }
 
     cargarDatos();
 
   }, []);
 
-  if (cargando) {
-
-    return (
-      <div className="text-center py-5">
-        <h3>Cargando productos...</h3>
-      </div>
-    );
-
-  }
-
-  if (error) {
-
-    return (
-      <div className="text-center py-5">
-
-        <h3>{error}</h3>
-
-        <button
-          className="btn btn-danger mt-3"
-          onClick={() => window.location.reload()}
-        >
-          Reintentar
-        </button>
-
-      </div>
-    );
-
-  }
+  const categorias = [
+    ...new Set(products.map(p => p.category))
+  ];
 
   return (
-    <>
+
+    <main className="pagina-productos">
+
+      {/* ENCABEZADO */}
+
+      <section className="productos-encabezado">
+
+        <span className="productos-etiqueta">
+          TIENDA POKÉMON
+        </span>
+
+        <h1>
+          Equípate para tu
+          <span> próxima aventura</span>
+        </h1>
+
+        <p>
+          Encuentra todo lo que necesitas para
+          cuidar y acompañar a tus Pokémon.
+        </p>
+
+        <div className="productos-linea"></div>
+
+      </section>
+
+      {/* CATÁLOGO */}
 
       <section id="Productos">
 
-        {CATEGORIAS.map(categoria => (
+        {cargando && (
 
-          <div
-            key={categoria}
-            className="palabra"
-          >
+          <div className="productos-estado">
 
-            <h2>{categoria}</h2>
+            <div className="productos-spinner"></div>
 
-            <div className="productos-k">
-
-              {products
-                .filter(
-                  p =>
-                    normalizar(p.category) ===
-                    normalizar(categoria)
-                )
-                .map(p => (
-
-                  <ProductCard
-                    key={p.id}
-                    product={p}
-                    onAgregar={() => agregar(p)}
-                    onEliminar={() => eliminar(p.id)}
-                    onVerDetalle={() => setSeleccionado(p)}
-                  />
-
-                ))}
-
-            </div>
+            <h3>Cargando productos...</h3>
 
           </div>
 
-        ))}
+        )}
+
+        {error && (
+
+          <div className="productos-estado productos-error">
+
+            <h3>{error}</h3>
+
+            <button
+              className="btn btn-danger mt-3"
+              onClick={() => window.location.reload()}
+            >
+              Reintentar
+            </button>
+
+          </div>
+
+        )}
+
+        {!cargando && !error && (
+
+          categorias.map(categoria => (
+
+            <div
+              key={categoria}
+              className="palabra"
+            >
+
+              <div className="categoria-encabezado">
+
+                <h2>{categoria}</h2>
+
+              </div>
+
+              <div className="productos-k">
+
+                {products
+                  .filter(
+                    p =>
+                      normalizar(p.category) ===
+                      normalizar(categoria)
+                  )
+                  .map(p => (
+
+                    <ProductCard
+                      key={p.id}
+                      product={p}
+                      onAgregar={() => agregar(p)}
+                      onEliminar={() => eliminar(p.id)}
+                      onVerDetalle={() => setSeleccionado(p)}
+                    />
+
+                  ))}
+
+              </div>
+
+            </div>
+
+          ))
+
+        )}
 
       </section>
 
@@ -142,9 +167,9 @@ function Products({ agregar, eliminar }) {
         onAgregar={() => agregar(seleccionado)}
       />
 
-    </>
-  );
+    </main>
 
+  );
 }
 
 export default Products;

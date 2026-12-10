@@ -289,3 +289,30 @@
     }
 
 }
+
+
+.servicio-listado-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    border-radius: 16px;
+    background: #fbe8e7;
+    color: #C85048;
+
+    margin-bottom: 8px;
+}
+
+.servicio-listado-icono svg {
+    width: 30px;
+    height: 30px;
+}
+
+.servicio-listado-item:nth-child(even)
+.servicio-listado-icono {
+    background: #e3f0fc;
+    color: #3578b0;
+}

@@ -1,38 +1,281 @@
+
+/* =====================================
+   TARJETA DE PRODUCTO
+===================================== */
+
 .card-producto {
     display: flex;
     flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #ffffff;
+
+    border: 1px solid #e6e3eb;
+    border-radius: 20px;
+
+    box-shadow: 0 4px 15px #00000006;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+.card-producto:hover {
+    transform: translateY(-5px);
+
+    border-color: #dfb6b2;
+
+    box-shadow: 0 12px 25px #00000010;
+}
+
+/* =====================================
+   IMAGEN DEL PRODUCTO
+===================================== */
+
+.producto-imagen-contenedor {
+    display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 220px;
-    max-width: 100%;
-    padding: 15px;
-    border: 2px solid #979494;
-    border-radius: 12px;
-    background-color: #9ebefad4;
-    text-align: center;
-    box-sizing: border-box;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #F1F0F8,
+        #f8f7fb
+    );
+
+    border-radius: 14px;
+
+    overflow: hidden;
 }
- 
-.card-producto img {
+
+.producto-imagen {
     display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: transform .3s ease;
 }
- 
+
+.card-producto:hover .producto-imagen {
+    transform: scale(1.07);
+}
+
+/* =====================================
+   INFORMACIÓN DEL PRODUCTO
+===================================== */
+
+.producto-informacion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex: 1;
+
+    gap: 8px;
+    padding: 18px 6px;
+}
+
+.producto-categoria {
+    font-family: var(--fuente-titulos);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    color: var(--color-primario-oscuro);
+
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+
 .nombre-producto {
-    margin: 10px 0 0;
-    font-weight: bold;
-    color: #0b0a0a;
+    font-family: var(--fuente-titulos);
+
+    color: #333333;
+
+    font-size: 1.2rem;
+    font-weight: 750;
+
+    line-height: 1.4;
+    text-align: left;
+
+    overflow-wrap: anywhere;
+
+    margin: 0;
 }
- 
+
 .precio-producto {
-    margin: 4px 0 10px;
+    font-family: var(--fuente-titulos);
+
+    color: var(--color-primario-oscuro);
+
+    font-size: 1.6rem;
+    font-weight: 800;
+
+    text-align: left;
+    line-height: 1.2;
+
+    margin: auto 0 0;
 }
- 
+
+/* =====================================
+   BOTONES
+===================================== */
+
 .botones-producto {
     display: flex;
-    gap: 6px;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+/* AGREGAR AL CARRITO */
+
+.card-producto .Agregar {
+    display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px;
+
+    background: var(--color-header);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        box-shadow .2s;
+}
+
+.card-producto .Agregar svg {
+    flex-shrink: 0;
+}
+
+.card-producto .Agregar:hover {
+    background: #b90808;
+    box-shadow: 0 5px 12px #dc0a0a20;
+}
+
+/* ELIMINAR DEL CARRITO */
+
+.card-producto .Eliminar {
+    width: 100%;
+
+    padding: 10px;
+
+    background: transparent;
+    color: #777777;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        color .2s;
+}
+
+.card-producto .Eliminar:hover {
+    color: #a63d36;
+    background: #fae9e7;
+}
+
+.card-producto button:focus-visible {
+    outline: 3px solid #70B8F0;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .card-producto {
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .producto-imagen-contenedor {
+        padding: 16px;
+        border-radius: 10px;
+    }
+
+    .producto-informacion {
+        padding: 12px 2px;
+    }
+
+    .producto-categoria {
+        font-size: 10px;
+    }
+
+    .nombre-producto {
+        font-size: 1rem;
+    }
+
+    .precio-producto {
+        font-size: 1.3rem;
+    }
+
+    .card-producto .Agregar {
+        padding: 10px 5px;
+        font-size: .8rem;
+        gap: 5px;
+    }
+
+    .card-producto .Agregar svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .card-producto .Eliminar {
+        font-size: .8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-producto,
+    .producto-imagen {
+        transition: none;
+    }
+
+    .card-producto:hover,
+    .card-producto:hover .producto-imagen {
+        transform: none;
+    }
 }
