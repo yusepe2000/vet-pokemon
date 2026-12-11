@@ -1,3 +1,5 @@
+import { obtenerSesion, cerrarSesion } from '../data/auth';
+
 // En Vite las variables vienen de import.meta.env. En las pruebas (Karma) no existe,
 // por eso el "|| {}": así no se cae.
 const VARIABLES = import.meta.env || {};
@@ -34,6 +36,13 @@ async function apiRequest(ruta, metodo, datos) {
     }
   };
 
+  // Si hay sesión, el token viaja en cada petición: es la prueba de quién eres
+  const token = obtenerSesion()?.token;
+
+  if (token) {
+    opciones.headers.Authorization = `Bearer ${token}`;
+  }
+
   if (datos !== undefined) {
     opciones.headers['Content-Type'] = 'application/json';
     opciones.body = JSON.stringify(datos);
@@ -46,6 +55,17 @@ async function apiRequest(ruta, metodo, datos) {
   } catch {
     // fetch solo falla así cuando no hay conexión o el servidor no responde
     throw new Error('No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.');
+  }
+
+  // 401: no hay token válido (venció o la sesión es antigua), así que se cierra la sesión.
+  // El login se excluye porque ahí un 401 significa contraseña incorrecta.
+  if (respuesta.status === 401 && ruta !== '/api/v1/usuarios/login' && obtenerSesion()) {
+    cerrarSesion();
+
+    // Las lecturas públicas (ej. catálogo) se repiten una vez, ya sin el token vencido
+    if (metodo === 'GET') {
+      return apiRequest(ruta, metodo, datos);
+    }
   }
 
   if (!respuesta.ok) {
