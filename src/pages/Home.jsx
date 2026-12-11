@@ -29,20 +29,20 @@ function Home() {
 
           <div className="inicio-hero-texto">
 
-            <span className="inicio-etiqueta">
+            <Text variant="span" className="inicio-etiqueta">
               CENTRO VETERINARIO POKÉMON
-            </span>
+            </Text>
 
-            <h1>
+            <Text variant="h1">
               Grandes aventuras comienzan con
-              <span> una buena salud.</span>
-            </h1>
+              <Text variant="span"> una buena salud.</Text>
+            </Text>
 
-            <p>
+            <Text variant="p">
               Cuidamos a tus compañeros Pokémon
               con amor, dedicación y profesionalismo.
               Acompañándolos en cada etapa de su aventura.
-            </p>
+            </Text>
 
             <div className="inicio-acciones">
 
@@ -64,9 +64,9 @@ function Home() {
 
             <div className="inicio-beneficios">
 
-              <span>✓ Atención especializada</span>
-              <span>✓ Cuidado preventivo</span>
-              <span>✓ Bienestar Pokémon</span>
+              <Text variant="span">✓ Atención especializada</Text>
+              <Text variant="span">✓ Cuidado preventivo</Text>
+              <Text variant="span">✓ Bienestar Pokémon</Text>
 
             </div>
 
@@ -81,11 +81,11 @@ function Home() {
 
             <div className="inicio-imagen-etiqueta">
 
-              <span className="inicio-corazon">♥</span>
+              <Text variant="span" className="inicio-corazon">♥</Text>
 
               <div>
-                <strong>Porque cada huellita cuenta</strong>
-                <small>Veterinaria Huellitas</small>
+                <Text variant="strong">Porque cada huellita cuenta</Text>
+                <Text variant="small">Veterinaria Huellitas</Text>
               </div>
 
             </div>
@@ -120,21 +120,21 @@ function Home() {
 
           <div className="nosotros-texto">
 
-            <span className="inicio-etiqueta">
+            <Text variant="span" className="inicio-etiqueta">
               CONOCE NUESTRO CENTRO
-            </span>
+            </Text>
 
             <Text variant="h2">
 
-              <span className="titulo-rojo">
+              <Text variant="span" className="titulo-rojo">
                 Conoce
-              </span>
+              </Text>
 
               {' '}
 
-              <span className="titulo-celeste">
+              <Text variant="span" className="titulo-celeste">
                 Quiénes Somos
-              </span>
+              </Text>
 
             </Text>
 
@@ -165,16 +165,16 @@ function Home() {
 
         <div>
 
-          <span className="inicio-etiqueta">
+          <Text variant="span" className="inicio-etiqueta">
             TIENDA POKÉMON
-          </span>
+          </Text>
 
-          <h2>Prepárate para tu próxima aventura</h2>
+          <Text variant="h2">Prepárate para tu próxima aventura</Text>
 
-          <p>
+          <Text variant="p">
             Encuentra Pokeballs, caramelos y objetos
             para acompañar a tus Pokémon.
-          </p>
+          </Text>
 
         </div>
 

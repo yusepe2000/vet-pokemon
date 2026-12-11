@@ -1,3 +1,4 @@
+import Text from '../atoms/Text';
 
 import { useState, useEffect } from 'react';
 
@@ -98,19 +99,19 @@ function BlogSection() {
 
       <div className="blog-encabezado">
 
-        <span className="blog-etiqueta">
+        <Text variant="span" className="blog-etiqueta">
           NUESTRO BLOG
-        </span>
+        </Text>
 
-        <h2>
+        <Text variant="h2">
           Noticias desde el
-          <span> Centro Pokémon</span>
-        </h2>
+          <Text variant="span"> Centro Pokémon</Text>
+        </Text>
 
-        <p>
+        <Text variant="p">
           Historias, consejos y novedades para cuidar
           la salud y el bienestar de tus compañeros Pokémon.
-        </p>
+        </Text>
 
         <div className="blog-linea"></div>
 
@@ -121,21 +122,21 @@ function BlogSection() {
       <div className="blog-contenido">
 
         {cargando && (
-          <p className="blog-estado">
+          <Text variant="p" className="blog-estado">
             Cargando noticias...
-          </p>
+          </Text>
         )}
 
         {error && (
-          <p className="blog-estado blog-error" role="alert">
+          <Text variant="p" className="blog-estado blog-error" role="alert">
             {error}
-          </p>
+          </Text>
         )}
 
         {!cargando && !error && blogs.length === 0 && (
-          <p className="blog-estado">
+          <Text variant="p" className="blog-estado">
             No hay noticias publicadas todavía.
-          </p>
+          </Text>
         )}
 
         <div className="blog-grid">

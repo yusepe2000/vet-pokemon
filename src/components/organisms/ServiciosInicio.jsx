@@ -1,3 +1,4 @@
+import Text from '../atoms/Text';
 import { Link } from 'react-router-dom';
 import '../../styles/pagesStyle/Servicios.css';
 
@@ -134,18 +135,18 @@ function ServiciosInicio() {
 
         <div className="servicios-encabezado">
 
-          <span className="inicio-etiqueta">
+          <Text variant="span" className="inicio-etiqueta">
             CUIDAMOS DE ELLOS
-          </span>
+          </Text>
 
-          <h2>
-            Nuestros <span>servicios</span>
-          </h2>
+          <Text variant="h2">
+            Nuestros <Text variant="span">servicios</Text>
+          </Text>
 
-          <p>
+          <Text variant="p">
             Descubre las diferentes formas en que
             podemos cuidar la salud de tu Pokémon.
-          </p>
+          </Text>
 
         </div>
 
@@ -164,9 +165,9 @@ function ServiciosInicio() {
 
               </div>
 
-              <h3>{servicio.nombre}</h3>
+              <Text variant="h3">{servicio.nombre}</Text>
 
-              <p>{servicio.descripcion}</p>
+              <Text variant="p">{servicio.descripcion}</Text>
 
             </article>
 

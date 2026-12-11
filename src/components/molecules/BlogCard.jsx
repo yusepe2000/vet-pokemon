@@ -32,13 +32,13 @@ function BlogCard({ post }) {
 
       <div className="blog-info">
 
-        <span className="blog-categoria">
+        <Text variant="span" className="blog-categoria">
           {post.categoria}
-        </span>
+        </Text>
 
-        <h3 className="blog-titulo">
+        <Text variant="h3" className="blog-titulo">
           {post.titulo}
-        </h3>
+        </Text>
 
         <Text
           variant="p"
@@ -76,7 +76,7 @@ function BlogCard({ post }) {
 
             </svg>
 
-            <span>{post.fecha}</span>
+            <Text variant="span">{post.fecha}</Text>
 
           </div>
 

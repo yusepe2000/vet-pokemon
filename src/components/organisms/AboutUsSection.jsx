@@ -1,3 +1,5 @@
+import Image from '../atoms/Image';
+import Text from '../atoms/Text';
 
 import { Link } from 'react-router-dom';
 
@@ -105,17 +107,17 @@ function AboutUsSection() {
 
       <section className="nosotros-encabezado">
 
-        <span className="nosotros-etiqueta">
+        <Text variant="span" className="nosotros-etiqueta">
           CONOCE NUESTRA HISTORIA
-        </span>
+        </Text>
 
-        <h1>
-          Somos Veterinaria <span>Huellitas</span>
-        </h1>
+        <Text variant="h1">
+          Somos Veterinaria <Text variant="span">Huellitas</Text>
+        </Text>
 
-        <p>
+        <Text variant="p">
           Cuidando a tus compañeros en cada aventura.
-        </p>
+        </Text>
 
         <div className="nosotros-linea"></div>
 
@@ -127,7 +129,7 @@ function AboutUsSection() {
 
         <div className="nosotros-foto">
 
-          <img
+          <Image
             src={enfermera}
             alt="Enfermera del Centro Pokémon"
             className="img-nosotros"
@@ -135,8 +137,8 @@ function AboutUsSection() {
 
           <div className="nosotros-antiguedad">
 
-            <strong>Desde 1996</strong>
-            <span>Cuidando cada huellita</span>
+            <Text variant="strong">Desde 1996</Text>
+            <Text variant="span">Cuidando cada huellita</Text>
 
           </div>
 
@@ -144,9 +146,9 @@ function AboutUsSection() {
 
         <div className="nosotros-presentacion">
 
-          <span className="nosotros-etiqueta">
+          <Text variant="span" className="nosotros-etiqueta">
             QUIÉNES SOMOS
-          </span>
+          </Text>
 
           <AboutUsText
             titulo="Queremos ser el mejor compañero para tu Pokémon"
@@ -161,7 +163,7 @@ function AboutUsSection() {
 
           </AboutUsText>
 
-          <p className="nosotros-parrafo">
+          <Text variant="p" className="nosotros-parrafo">
 
             Desde un pequeño Pikachu hasta un poderoso
             Charizard, todos reciben el cuidado que
@@ -169,7 +171,7 @@ function AboutUsSection() {
             cuenta y cada Pokémon es parte de nuestra
             familia.
 
-          </p>
+          </Text>
 
         </div>
 
@@ -187,14 +189,14 @@ function AboutUsSection() {
               <IconoNosotros nombre="mision" />
             </div>
 
-            <h2>Nuestra misión</h2>
+            <Text variant="h2">Nuestra misión</Text>
 
-            <p>
+            <Text variant="p">
               Brindar atención veterinaria dedicada
               al cuidado, la prevención y el bienestar
               de cada Pokémon, acompañándolos durante
               todas las etapas de su vida.
-            </p>
+            </Text>
 
           </article>
 
@@ -204,15 +206,15 @@ function AboutUsSection() {
               <IconoNosotros nombre="vision" />
             </div>
 
-            <h2>Nuestra visión</h2>
+            <Text variant="h2">Nuestra visión</Text>
 
-            <p>
+            <Text variant="p">
               Ser un centro veterinario reconocido
               por su compromiso, confianza y calidad
               de atención, construyendo un futuro
               donde cada Pokémon pueda vivir sano
               y feliz junto a su entrenador.
-            </p>
+            </Text>
 
           </article>
 
@@ -225,18 +227,18 @@ function AboutUsSection() {
 
         <div className="nosotros-valores-titulo">
 
-          <span className="nosotros-etiqueta">
+          <Text variant="span" className="nosotros-etiqueta">
             LO QUE NOS DEFINE
-          </span>
+          </Text>
 
-          <h2>
-            Los valores que nos <span>representan</span>
-          </h2>
+          <Text variant="h2">
+            Los valores que nos <Text variant="span">representan</Text>
+          </Text>
 
-          <p>
+          <Text variant="p">
             Nuestro compromiso comienza con
             la forma en que cuidamos a cada Pokémon.
-          </p>
+          </Text>
 
         </div>
 
@@ -255,9 +257,9 @@ function AboutUsSection() {
 
               </div>
 
-              <h3>{valor.nombre}</h3>
+              <Text variant="h3">{valor.nombre}</Text>
 
-              <p>{valor.descripcion}</p>
+              <Text variant="p">{valor.descripcion}</Text>
 
             </article>
 
@@ -274,21 +276,21 @@ function AboutUsSection() {
 
           <div>
 
-            <span className="nosotros-etiqueta">
+            <Text variant="span" className="nosotros-etiqueta">
               NUESTRO COMPROMISO
-            </span>
+            </Text>
 
-            <h2>
+            <Text variant="h2">
               Una vida saludable,
               llena de nuevas aventuras.
-            </h2>
+            </Text>
 
-            <p>
+            <Text variant="p">
               Trabajamos con pasión para mantener
               a cada Pokémon saludable, feliz y
               preparado para seguir viviendo grandes
               aventuras junto a su entrenador.
-            </p>
+            </Text>
 
             <Link
               to="/servicios"
@@ -299,7 +301,7 @@ function AboutUsSection() {
 
           </div>
 
-          <img
+          <Image
             src={muchosPokes}
             alt="Compañeros Pokémon"
           />

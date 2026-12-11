@@ -7,7 +7,7 @@ function AboutUsText({ titulo, children }) {
 
     <div className="texto-nosotros">
 
-      <h2>{titulo}</h2>
+      <Text variant="h2">{titulo}</Text>
 
       <Text variant="p">
         {children}

@@ -1,3 +1,5 @@
+import Button from '../components/atoms/Button';
+import Text from '../components/atoms/Text';
 
 import { useState, useEffect } from 'react';
 
@@ -65,19 +67,19 @@ function Products({ agregar, eliminar }) {
 
       <section className="productos-encabezado">
 
-        <span className="productos-etiqueta">
+        <Text variant="span" className="productos-etiqueta">
           TIENDA POKÉMON
-        </span>
+        </Text>
 
-        <h1>
+        <Text variant="h1">
           Equípate para tu
-          <span> próxima aventura</span>
-        </h1>
+          <Text variant="span"> próxima aventura</Text>
+        </Text>
 
-        <p>
+        <Text variant="p">
           Encuentra todo lo que necesitas para
           cuidar y acompañar a tus Pokémon.
-        </p>
+        </Text>
 
         <div className="productos-linea"></div>
 
@@ -93,7 +95,7 @@ function Products({ agregar, eliminar }) {
 
             <div className="productos-spinner"></div>
 
-            <h3>Cargando productos...</h3>
+            <Text variant="h3">Cargando productos...</Text>
 
           </div>
 
@@ -103,14 +105,14 @@ function Products({ agregar, eliminar }) {
 
           <div className="productos-estado productos-error">
 
-            <h3>{error}</h3>
+            <Text variant="h3">{error}</Text>
 
-            <button
+            <Button
               className="btn btn-danger mt-3"
               onClick={() => window.location.reload()}
             >
               Reintentar
-            </button>
+            </Button>
 
           </div>
 
@@ -127,7 +129,7 @@ function Products({ agregar, eliminar }) {
 
               <div className="categoria-encabezado">
 
-                <h2>{categoria}</h2>
+                <Text variant="h2">{categoria}</Text>
 
               </div>
 

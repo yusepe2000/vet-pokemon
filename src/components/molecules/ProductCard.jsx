@@ -45,9 +45,9 @@ function ProductCard({
 
       <div className="producto-informacion">
 
-        <span className="producto-categoria">
+        <Text variant="span" className="producto-categoria">
           {product.category}
-        </span>
+        </Text>
 
         <Text
           variant="p"

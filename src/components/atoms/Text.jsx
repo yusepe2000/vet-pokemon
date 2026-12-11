@@ -1,7 +1,18 @@
 import React from 'react';
 
-export function Text({ children, variant = 'p', className = '' }) {
+export function Text({
+  children,
+  variant = 'p',
+  className = '',
+  ...props
+}) {
   const Tag = variant;
-  return <Tag className={className}>{children}</Tag>;
+
+  return (
+    <Tag className={className} {...props}>
+      {children}
+    </Tag>
+  );
 }
+
 export default Text;
